@@ -4,9 +4,9 @@ tagline: 2 人の会話を、解説までフルボイスで聞き流す英会話
 description: ながら英会話は、あなたの一言と相手の返しを、ていねい・くだけた言い方や解説まで音声で聞ける英会話アプリです。日常 31 場面とビジネス 15 場面の 2,400 例文。Android／iOS。
 platforms: [Android, iOS]
 # 公開したら URL を入れる（空のあいだは「準備中」のボタン）
-storeLinks: {}
-#  googlePlay: https://play.google.com/store/apps/details?id=works.hitoma.nagaraeikaiwa
-#  appStore: https://apps.apple.com/jp/app/id...
+storeLinks:
+  googlePlay: https://play.google.com/store/apps/details?id=works.hitoma.nagaraeikaiwa
+  appStore: https://apps.apple.com/jp/app/id6837166813
 # 画面の画像（ストア用が決まるまで、nagara-eikaiwa の app/docs/screens_site_2026-11-18/ を写したもの。最初の聞き方「日本語から」の版）
 screenshots:
   - src: ../../../assets/apps/nagara-eikaiwa/1.png
@@ -30,7 +30,7 @@ screenshots:
     alt: ダイナミックアイランド。ほかのアプリを使いながら ○✕ で記録（iPhone）
   - src: ../../../assets/apps/nagara-eikaiwa/6.png
     alt: 統計。連続日数、聞いた例文、定着度
-requirements: Android 10 以上、iOS 26 以上の iPhone に対応する予定です。
+requirements: Android 10 以上、iOS 26 以上の iPhone に対応しています。
 privacyEstablished: 2026-11-18
 privacyUpdated: 2026-11-18
 order: 1.5
