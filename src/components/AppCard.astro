@@ -31,7 +31,9 @@ const released = Boolean(storeLinks.googlePlay || storeLinks.appStore);
     {!released && <li class="tag">ストア公開準備中</li>}
   </ul>
 
-  <StoreButtons app={app} />
+  <div class="stores">
+    <StoreButtons app={app} />
+  </div>
 
   <p class="more"><a href={appUrl(app.id)}>{name}について詳しく</a></p>
 </article>
@@ -89,5 +91,53 @@ const released = Boolean(storeLinks.googlePlay || storeLinks.appStore);
   /* カードの地（#F3F4F6）の上ではリンク色が 4.3:1 と足りないので本文の色で */
   .more a {
     color: var(--text);
+  }
+
+  /* PC（2026-12-03 Ko：アプリごとに横いっぱい、画面の画像を多く見せる）
+     左に名前・説明・印、右にストアのボタンと詳しく、その下に画面の画像を横いっぱいに並べる。
+     スマホは上から 名前 → 画像 → 説明 → 印 → ボタン のまま */
+  @media (min-width: 1024px) {
+    .card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        'head  stores'
+        'desc  stores'
+        'tags  more'
+        'shots shots';
+      column-gap: 48px;
+      padding: 32px;
+    }
+    .head {
+      grid-area: head;
+      margin-bottom: 12px;
+    }
+    .desc {
+      grid-area: desc;
+      max-width: 40em;
+      margin: 0 0 12px;
+    }
+    .tags {
+      grid-area: tags;
+      margin-bottom: 24px;
+    }
+    .stores {
+      grid-area: stores;
+      align-self: start;
+      width: 420px;
+    }
+    .more {
+      grid-area: more;
+      align-self: start;
+      justify-self: end;
+      margin: 0;
+    }
+    .card > :global(.shots-block) {
+      grid-area: shots;
+    }
+    /* 外枠 1080px のカードで 5 枚が並ぶ幅 */
+    .card :global(.shot) {
+      width: 172px;
+    }
   }
 </style>
