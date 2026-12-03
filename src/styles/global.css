@@ -21,8 +21,9 @@
     Meiryo, system-ui, sans-serif;
   --font-heading: 'Zen Kaku Gothic New', var(--font-body);
 
-  /* 寸法 */
+  /* 寸法（スマホは 1 カラム。PC では外枠を広げ、文章だけのページは読みやすい幅に止める） */
   --max: 720px;
+  --prose-max: 760px;
   --gutter: 20px;
   --radius: 16px;
   --radius-sm: 10px;
@@ -101,6 +102,14 @@ a:hover {
   padding: 0 var(--gutter);
 }
 
+/* PC（2026-12-03 Ko：PC のブラウザで細い）：外枠を 1080px まで広げる */
+@media (min-width: 1024px) {
+  :root {
+    --max: 1080px;
+    --gutter: 40px;
+  }
+}
+
 /* 英字の小見出し（INDIE APP STUDIO / APPS / CONTACT など） */
 .eyebrow {
   display: block;
@@ -123,6 +132,7 @@ a:hover {
 }
 
 .lead {
+  max-width: 40em;
   color: var(--text-sub);
   font-size: 1.05rem;
 }
@@ -176,6 +186,10 @@ a:hover {
 }
 
 /* 文書（プライバシーポリシー・サポートなど、Markdown の本文） */
+/* 文章だけのページ（プライバシーポリシー・サポート）は PC でも 1 行を長くしすぎない */
+.prose {
+  max-width: var(--prose-max);
+}
 .prose h2 {
   font-size: 1.25rem;
   margin: 48px 0 16px;

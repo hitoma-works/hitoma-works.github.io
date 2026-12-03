@@ -105,6 +105,12 @@ const { Content } = await render(app);
     display: grid;
     gap: 12px;
   }
+  @media (min-width: 900px) {
+    .features :global(ul) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
   .features :global(li) {
     padding: 18px 20px;
     border-radius: var(--radius-sm);

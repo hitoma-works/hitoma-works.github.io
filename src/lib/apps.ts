@@ -3,9 +3,9 @@ import type { ImageMetadata } from 'astro';
 
 export type App = CollectionEntry<'apps'>;
 
-/** 並び順（order → 名前）で全アプリ */
+/** 並び順（order → 名前）で全アプリ（hidden: true のアプリは除く＝ページも作らない） */
 export async function getApps(): Promise<App[]> {
-  const apps = await getCollection('apps');
+  const apps = await getCollection('apps', (app) => !app.data.hidden);
   return apps.sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name, 'ja'));
 }
 

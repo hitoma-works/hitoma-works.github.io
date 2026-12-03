@@ -28,7 +28,7 @@ npm run fonts     # フォントの太さを変えた・@fontsource を上げた
 - **外部から何も読み込まない**：CDN・Google Fonts・解析・広告・埋め込み（YouTube、SNS ボタン等）・Cookie は入れない（`/privacy/` にそう書いてある）。ストアや各社のポリシーへの普通の `<a>` リンクは可。
 - フォントは npm の `@fontsource/zen-kaku-gothic-new`（見出し 900）と `@fontsource/noto-sans-jp`（本文 400・700）を同梱。日本語（分割）＋ラテンの面だけを `src/styles/fonts.css`（自動生成、手で直さない）に入れている。
 - Tailwind・React などの UI ライブラリは入れない。スタイルは `src/styles/global.css` の CSS 変数と共通の型、ページ・部品ごとの scoped `<style>`。色は変数を使い、直書きしない。
-- 見た目（2026-09-28 Ko：A 案＋コーラル）：白地 `#FFFFFF`、文字 `#111827`、薄い文字 `#4B5563`／`#6B7280`、カード `#F3F4F6`、線 `#E5E7EB`、アクセントはコーラル `#FF6B5B`。コーラルの上の文字は `#3B1A14`、リンクは `#C8473A`。モバイル優先・1 カラム・最大幅 720px。ダークモードは対応しない。幅 375px で横にはみ出さないこと。
+- 見た目（2026-09-28 Ko：A 案＋コーラル）：白地 `#FFFFFF`、文字 `#111827`、薄い文字 `#4B5563`／`#6B7280`、カード `#F3F4F6`、線 `#E5E7EB`、アクセントはコーラル `#FF6B5B`。コーラルの上の文字は `#3B1A14`、リンクは `#C8473A`。モバイル優先・1 カラム・最大幅 720px（PC＝幅 1024px 以上は外枠 1080px、アプリ一覧と特長は 2 列、文章だけのページは 760px。2026-12-03 Ko：PC で細い）。ダークモードは対応しない。幅 375px で横にはみ出さないこと。
 - **文言は日本語、です・ます**。例外として、アプリの英語版のプライバシーポリシー・サポート（`privacy.en.md`／`support.en.md`）は置ける（App Store の英語の掲載用。2026-10-31 Ko）。置いたアプリだけ `/apps/<slug>/en/privacy/`・`/apps/<slug>/en/support/` ができ、日本語版との間に「English」「日本語」のリンクが出る。`index.md` に `nameEn`（英語のアプリ名）が要る。日本語版の URL は変えない。
 - URL は末尾スラッシュのディレクトリ形式（`/apps/nagara-eitango/privacy/`）。内部リンクは `/` から始まる絶対パスで、末尾に `/` を付ける。**公開後はストアに URL が登録されるので、slug とパスは変えない**。
 - `public/CNAME`（`hitoma.works`）と `public/.nojekyll` は消さない。
@@ -36,7 +36,7 @@ npm run fonts     # フォントの太さを変えた・@fontsource を上げた
 ## ファイル構成
 ```
 src/content.config.ts                 コレクションの定義（apps と appDocs）
-src/content/apps/<slug>/index.md      アプリの紹介（frontmatter ＋ 本文は特長の箇条書き）
+src/content/apps/<slug>/index.md      アプリの紹介（frontmatter ＋ 本文は特長の箇条書き）。`hidden: true` でサイトに出さない（ベスショ＝2026-12-03 非公開）
 src/content/apps/<slug>/privacy.md    アプリのプライバシーポリシーの本文（ストアに登録する URL）
 src/content/apps/<slug>/support.md    アプリのサポートの本文（ストアに登録する URL）
 src/content/apps/<slug>/privacy.en.md 英語版のプライバシーポリシー（任意。support.en.md と両方そろえる）

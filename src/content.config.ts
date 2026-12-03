@@ -46,6 +46,8 @@ const apps = defineCollection({
       privacyUpdated: z.coerce.date(),
       /** 一覧の並び順（小さい順） */
       order: z.number().default(100),
+      /** true ならサイトに出さない（一覧・紹介・ポリシー・サポート・サイトマップのどれも作らない）。md は残しておける */
+      hidden: z.boolean().default(false),
     }),
 });
 

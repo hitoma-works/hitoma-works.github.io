@@ -24,9 +24,14 @@ const files = walk(dist);
 const rel = (p) => relative(dist, p).split(sep).join('/');
 
 // 1. ページ
-const slugs = readdirSync(join(root, 'src/content/apps')).filter((n) =>
+const isHidden = (n) =>
+  /^hidden:\s*true\s*$/m.test(readFileSync(join(root, 'src/content/apps', n, 'index.md'), 'utf8').split(/^---\s*$/m)[1] ?? '');
+const allSlugs = readdirSync(join(root, 'src/content/apps')).filter((n) =>
   existsSync(join(root, 'src/content/apps', n, 'index.md')),
 );
+// hidden: true のアプリはページが無いこと（残っていたら非公開になっていない）
+const hiddenSlugs = allSlugs.filter(isHidden);
+const slugs = allSlugs.filter((n) => !isHidden(n));
 const expected = [
   'index.html',
   'privacy/index.html',
@@ -41,6 +46,7 @@ const expected = [
     .flatMap((s) => [`apps/${s}/en/privacy/index.html`, `apps/${s}/en/support/index.html`]),
 ];
 for (const e of expected) if (!existsSync(join(dist, e))) problems.push(`ページが無い: ${e}`);
+for (const s of hiddenSlugs) if (existsSync(join(dist, 'apps', s))) problems.push(`非公開のアプリのページが出ている: apps/${s}/`);
 
 // URL の path → dist のファイル
 function resolveTarget(pathname) {
