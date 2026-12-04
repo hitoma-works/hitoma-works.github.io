@@ -8,7 +8,7 @@ platforms: [Android, iOS]
 storeLinks: {}
 #  googlePlay: https://play.google.com/store/apps/details?id=works.hitoma.aorist
 #  appStore: https://apps.apple.com/jp/app/id...
-# 画面の画像（Aorist の design/store_screens/out/ios-6.9 の 01・04〜08 を半分に縮めたもの）
+# 画面の画像（Aorist の design/store_screens/out/ios-6.9 の 01・04〜08 を半分に縮めたもの。2026-12-04 作り直し）
 screenshots:
   - src: ../../../assets/apps/aorist/1.png
     alt: 期限が過ぎたタスクを、ハムスターのぷくが声でつついてくる
