@@ -1,6 +1,6 @@
 ---
 name: アオリスト
-subtitle: サボると煽られるToDoリスト
+subtitle: サボると声で煽られるToDoリスト
 tagline: サボると、ハムスターのぷくが声で煽ってくる ToDo リスト。
 description: アオリストは、期限を過ぎたタスクを、ハムスターのぷくが声で煽ってくる ToDo リストです。ためるほどほっぺがふくらみ、言い返せば返してきます。無料・広告なし・アカウントなし。Android／iOS。
 platforms: [Android, iOS]
@@ -8,20 +8,28 @@ platforms: [Android, iOS]
 storeLinks: {}
 #  googlePlay: https://play.google.com/store/apps/details?id=works.hitoma.aorist
 #  appStore: https://apps.apple.com/jp/app/id...
-# 画面の画像（Aorist の design/store_screens/out/ios-6.9 の 01・04〜08 を半分に縮めたもの。2026-12-04 作り直し）
+# 画面の画像（Aorist の design/store_screens/out/ios-6.9 の 10 枚＝App Store と同じものを半分に縮めたもの。2026-12-04 Ko「iosとおなじでよくね？」）
 screenshots:
   - src: ../../../assets/apps/aorist/1.png
-    alt: 期限が過ぎたタスクを、ハムスターのぷくが声でつついてくる
+    alt: サボると、煽られる。期限が過ぎたタスクを、ぷくが声でつついてくる
   - src: ../../../assets/apps/aorist/2.png
-    alt: 通知の音の代わりに、ぷくがしゃべる（ロック画面の通知）
+    alt: 言い返すと、ぷくが返してくる（トークの画面）
   - src: ../../../assets/apps/aorist/3.png
-    alt: 期限切れがたまるほど、ぷくのほっぺがふくらむ
+    alt: アオリストは、ぷくの声・期限を過ぎるほど煽りが強く・すべての機能が無料
   - src: ../../../assets/apps/aorist/4.png
-    alt: トークで「今やる」「あとで」「言い訳する」と言い返せる
+    alt: 通知の音の代わりに、ぷくがしゃべる（ロック画面の通知）
   - src: ../../../assets/apps/aorist/5.png
-    alt: 「明日18時」のように打つと、期限つきでそのまま入る
+    alt: 期限切れがたまるほど、ぷくのほっぺがふくらむ
   - src: ../../../assets/apps/aorist/6.png
+    alt: トークで「今やる」「あとで」「言い訳する」と言い返せる
+  - src: ../../../assets/apps/aorist/7.png
+    alt: 「明日18時」のように打つと、期限つきでそのまま入る
+  - src: ../../../assets/apps/aorist/8.png
     alt: しつこさはゆるめ・ふつう・鬼の 3 段階。寝ている間は鳴らさない
+  - src: ../../../assets/apps/aorist/9.png
+    alt: 期限をカレンダーで見られる。端末の予定も並べられる（見るだけ）
+  - src: ../../../assets/apps/aorist/10.png
+    alt: ホーム画面のウィジェットに、次のタスクとぷくの顔
 requirements: Android 8.0 以上、iOS 17 以上の iPhone に対応する予定です。
 privacyEstablished: 2026-12-03
 privacyUpdated: 2026-12-03
