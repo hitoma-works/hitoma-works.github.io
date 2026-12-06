@@ -238,15 +238,22 @@ const multiple = items.length > 1;
 </script>
 
 <style>
-  /* 画面の画像のレール：外枠の左から画面の右端まで流し、少しずつ傾けて貼る（D+） */
+  /* 画面の画像のレール：画面の左端から右端までいっぱいに並べ、少しずつ傾けて貼る（D+）。
+     2026-12-06 Ko：広い画面で外枠の左から右にだけ流れてバランスが悪い → 左右対称に。
+     画像が全部入るほど広い画面では真ん中にそろえる。
+     100cqw＝外枠の中の幅、--rail-in＝画面の端から外枠の中までの距離 */
   .shots-block {
     --shot-radius: 20px;
+    --rail-in: calc(50vw - 50cqw);
+    container-type: inline-size;
   }
   .shots {
     display: flex;
     gap: 18px;
-    margin: 0 calc(50% - 50vw) 0 -8px;
-    padding: 14px var(--gutter) 22px 8px;
+    margin: 0 calc(var(--rail-in) * -1);
+    padding: 14px var(--gutter) 22px;
+    scroll-padding-inline: var(--gutter);
+    justify-content: safe center;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: thin;
