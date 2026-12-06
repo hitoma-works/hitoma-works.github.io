@@ -7,28 +7,33 @@ platforms: [Android, iOS]
 storeLinks:
   googlePlay: https://play.google.com/store/apps/details?id=works.hitoma.nagaraeikaiwa
   appStore: https://apps.apple.com/jp/app/id6837166813
-# 画面の画像（nagara-eikaiwa の docs/store_screenshots/out/ios-6.9 の説明付きの 10 枚を半分に縮めたもの。並びは App Store の ①⑦③②④⑤⑭⑧⑨⑩。2026-12-06 Ko「これだけ説明ないけどなおして」）
+# 画面の画像（nagara-eikaiwa の docs/store_screenshots/out/ios-6.9 の説明付きの 12 枚を半分に縮めたもの。
+# 並びはながら英単語に合わせる＝ホーム・再生・○✕・収録・iPhone だけの 4 枚・聞き方・クイズ 2 つ・統計（②①③⑥⑩⑧⑨⑪⑦④⑤⑭）。2026-12-06 Ko「画像の順番ながら英単語に合わせたいな」）
 screenshots:
   - src: ../../../assets/apps/nagara-eikaiwa/1.png
-    alt: 会話ごと、聞き流す。英文・訳・相手の返し・解説までフルボイス
+    alt: 画面を見ずに、英会話。場面を選んで ▶ を押すだけ
   - src: ../../../assets/apps/nagara-eikaiwa/2.png
-    alt: 考えてから、英語を聞く。訳のあとに考える間、言ってみてから答え合わせ
+    alt: 会話ごと、聞き流す。英文・訳・相手の返し・解説までフルボイス
   - src: ../../../assets/apps/nagara-eikaiwa/3.png
     alt: ○✕ だけで覚える。言えたら ○、まだなら ✕。イヤホンのボタンでも
   - src: ../../../assets/apps/nagara-eikaiwa/4.png
-    alt: 画面を見ずに、英会話。場面を選んで ▶ を押すだけ
+    alt: 45 場面・2,400 文。日常 31 場面とビジネス 15 場面
   - src: ../../../assets/apps/nagara-eikaiwa/5.png
-    alt: 相手の一言に、返事を選ぶ。英語を聞いて、3 つから選ぶ
-  - src: ../../../assets/apps/nagara-eikaiwa/6.png
-    alt: 日本語から、英語で言うと？ 日本語を聞いて、合う英文を 3 つから
-  - src: ../../../assets/apps/nagara-eikaiwa/7.png
-    alt: 続けた分が、目に見える。聞いた例文の数と定着度をグラフで
-  - src: ../../../assets/apps/nagara-eikaiwa/8.png
-    alt: ロック画面でも ○✕。聞きながら、そのまま記録（iPhone）
-  - src: ../../../assets/apps/nagara-eikaiwa/9.png
-    alt: ホーム画面に例文カード。ひらくたびに 1 文ずつ（iPhone）
-  - src: ../../../assets/apps/nagara-eikaiwa/10.png
     alt: ほかのアプリの上でながら見。音を出さずに、英文と訳を眺める（iPhone）
+  - src: ../../../assets/apps/nagara-eikaiwa/6.png
+    alt: ロック画面でも ○✕。聞きながら、そのまま記録（iPhone）
+  - src: ../../../assets/apps/nagara-eikaiwa/7.png
+    alt: ホーム画面に例文カード。ひらくたびに 1 文ずつ（iPhone）
+  - src: ../../../assets/apps/nagara-eikaiwa/8.png
+    alt: 画面の上でも ○✕。ほかのアプリを使いながら（iPhone）
+  - src: ../../../assets/apps/nagara-eikaiwa/9.png
+    alt: 考えてから、英語を聞く。訳のあとに考える間、言ってみてから答え合わせ
+  - src: ../../../assets/apps/nagara-eikaiwa/10.png
+    alt: 相手の一言に、返事を選ぶ。英語を聞いて、3 つから選ぶ
+  - src: ../../../assets/apps/nagara-eikaiwa/11.png
+    alt: 日本語から、英語で言うと？ 日本語を聞いて、合う英文を 3 つから
+  - src: ../../../assets/apps/nagara-eikaiwa/12.png
+    alt: 続けた分が、目に見える。聞いた例文の数と定着度をグラフで
 requirements: Android 10 以上、iOS 26 以上の iPhone に対応しています。
 # 見た目：帯の色・音のチップ・仕様の液晶パネル
 color: mint
