@@ -30,6 +30,7 @@ npm run fonts     # フォントの太さを変えた・@fontsource を上げた
 - Tailwind・React などの UI ライブラリは入れない。スタイルは `src/styles/global.css` の CSS 変数と共通の型、ページ・部品ごとの scoped `<style>`。色は変数を使い、直書きしない。
 - 見た目（2026-12-06 Ko：案 D+「おしゃべり＋聞く道具」。モックは `D:\Claude_code\hitoma-works-mock\dplus-chatter\`）：生成りの地 `#FFFAF2`、文字と線は墨 `#1C1917`、アクセントはコーラル `#FF6B5B`（上の文字は `#3B1A14`）、パステルの帯（ピンク `#FFE2DB`・ミント `#D3F0E6`・アプリコット `#FFE6C7`・イエロー `#FFD84F`）、液晶は墨にミントの文字 `#7FE0C4`。値は `src/styles/global.css` の変数が正。見出しとアプリの一言は吹き出し、太い墨の線とずらした影のステッカー、アプリごとに全幅の色の帯、画面の画像は傾いたレール（スマホは画面の左右いっぱい、PC は外枠の中）で、真ん中の左右のボタンでも送れる、CH の液晶チップ・レベルメーター。動くものは reduced-motion で止める。文章だけのページ（ポリシー・サポート）は線と色を控えめに。モバイル優先・1 カラム・最大幅 720px（PC＝幅 1024px 以上は外枠 1080px。トップのアプリは 1 つずつ横いっぱいに並べ、画面の画像を多く見せる（2 列にしない）。文章だけのページは 760px）。ダークモードは対応しない。幅 375px で横にはみ出さないこと。
 - **文言は日本語、です・ます**。例外として、アプリの英語版のプライバシーポリシー・サポート（`privacy.en.md`／`support.en.md`）は置ける（App Store の英語の掲載用。2026-10-31 Ko）。置いたアプリだけ `/apps/<slug>/en/privacy/`・`/apps/<slug>/en/support/` ができ、日本語版との間に「English」「日本語」のリンクが出る。`index.md` に `nameEn`（英語のアプリ名）が要る。日本語版の URL は変えない。
+- 吹き出しやリードなど短い文の改行は、`src/components/Phrases.astro`（BudouX でビルドのときに文節に分けて `<wbr>` を入れる）＋ CSS の `word-break: keep-all` でそろえる。`word-break: auto-phrase` は iPhone の Safari で効かないので、それだけに頼らない（2026-12-06 Ko「改行がおかしい」）。
 - URL は末尾スラッシュのディレクトリ形式（`/apps/nagara-eitango/privacy/`）。内部リンクは `/` から始まる絶対パスで、末尾に `/` を付ける。**公開後はストアに URL が登録されるので、slug とパスは変えない**。
 - `public/CNAME`（`hitoma.works`）と `public/.nojekyll` は消さない。
 
