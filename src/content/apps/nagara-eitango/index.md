@@ -37,6 +37,18 @@ screenshots:
     alt: 統計。連続日数、学習した語、定着度
 requirements: Android 10 以上、iOS 26 以上の iPhone に対応しています。
 notice: TOEIC is a registered trademark of ETS. This product is not endorsed or approved by ETS.
+# 見た目：帯の色・音のチップ・仕様の液晶パネル
+color: pink
+voice: フルボイス
+specs:
+  - label: 収録
+    value: 約 3,600 語
+  - label: 料金
+    value: 一部無料・残りは買い切り 850 円
+  - label: 広告
+    value: なし
+  - label: 対応
+    value: Android 10 以上／iOS 26 以上
 privacyEstablished: 2026-09-28
 privacyUpdated: 2026-10-01
 order: 1

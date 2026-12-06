@@ -1,22 +1,39 @@
-/* hitoma works — 共通のスタイル（色・文字・余白は CSS 変数で。ページ固有のものは各 .astro の scoped CSS） */
+/* hitoma works — 共通のスタイル（色・文字・余白は CSS 変数で。ページ固有のものは各 .astro の scoped CSS）
+   見た目（2026-12 Ko：案 D+「おしゃべり＋聞く道具」）：生成りの地、太い墨の線とずらした影（ステッカー）、
+   見出しと一言は吹き出し、アプリごとにパステルの帯。液晶の窓・チャンネル番号・レベルメーターは飾り（aria-hidden）。
+   文章だけのページ（ポリシー・サポート）は線と色を控えめに */
 
 :root {
-  /* 色（2026-09-28 Ko：A 案「白地・余白広め」＋アクセントはコーラル） */
-  --bg: #ffffff;
-  --text: #111827;
-  --text-sub: #4b5563; /* 薄い文字 */
-  --text-mute: #6b7280; /* もっと薄い文字 */
-  --surface: #f3f4f6; /* カードの地 */
-  --line: #e5e7eb; /* 線 */
-  --accent: #ff6b5b; /* コーラル：アイコンの地、飾り（面には使わない） */
-  --on-accent: #3b1a14; /* コーラルの上の文字（#ff6b5b に対して 5.6:1） */
-  --link: #c8473a; /* リンクの文字（白地に対して 4.7:1） */
-  --eyebrow: #c8473a; /* 英字の小見出しの文字（コーラルそのままだと白地で 2.8:1 と薄すぎるので濃い方） */
-  --store-bg: #111827; /* ストアの黒いボタン */
-  --scrim: rgba(17, 24, 39, 0.92); /* 画像を拡大したときの背景（--text #111827 を透かしたもの） */
-  --on-scrim: #f9fafb; /* --scrim の上に載る文字・ボタン（10.6:1） */
+  /* 色 */
+  --paper: #fffaf2; /* 地（生成り） */
+  --white: #ffffff;
+  --ink: #1c1917; /* 文字・線（墨） */
+  --ink-sub: #4a423c; /* 薄い文字（生成りの上で 9.6:1） */
+  --on-ink: #d6d3d1; /* 墨の地の上の薄い文字 */
+  --line: #e4dccf; /* 控えめな区切り線 */
+  --coral: #ff6b5b;
+  --on-coral: #3b1a14; /* コーラルの上の文字（5.6:1） */
+  --pink: #ffe2db;
+  --mint: #d3f0e6;
+  --mint-2: #7fd6c0;
+  --apricot: #ffe6c7;
+  --yellow: #ffd84f;
+  --yellow-soft: #fff2bf;
+  --lcd: #1c1917; /* 液晶の窓（墨） */
+  --lcd-text: #7fe0c4; /* 液晶の文字（ミント） */
+  --lcd-dim: #5fae99;
+  --lcd-rule: rgba(127, 224, 196, 0.22);
+  --scrim: rgba(28, 25, 23, 0.92); /* 画像を拡大したときの背景（墨を透かしたもの） */
+  --on-scrim: #fffaf2; /* --scrim の上の文字・ボタン */
 
-  /* 文字 */
+  /* 線と影 */
+  --bw: 2.5px;
+  --bw-lg: 3px;
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --shadow: 5px 5px 0 var(--ink);
+  --shadow-lg: 7px 7px 0 var(--ink);
+
+  /* 文字（同梱の Zen Kaku Gothic New 900 と Noto Sans JP 400・700 だけ） */
   --font-body: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic',
     Meiryo, system-ui, sans-serif;
   --font-heading: 'Zen Kaku Gothic New', var(--font-body);
@@ -25,10 +42,16 @@
   --max: 720px;
   --prose-max: 760px;
   --gutter: 20px;
-  --radius: 16px;
-  --radius-sm: 10px;
 
   color-scheme: light;
+}
+
+/* PC（2026-12-03 Ko：PC のブラウザで細い）：外枠を 1080px まで広げる */
+@media (min-width: 1024px) {
+  :root {
+    --max: 1080px;
+    --gutter: 40px;
+  }
 }
 
 *,
@@ -45,8 +68,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-body);
   font-weight: 400;
   font-size: 16px;
@@ -56,24 +79,25 @@ body {
 }
 
 img {
+  display: block;
   max-width: 100%;
   height: auto;
-  display: block;
 }
 
 h1,
 h2,
 h3 {
+  margin: 0;
   font-family: var(--font-heading);
   font-weight: 900;
-  line-height: 1.4;
+  line-height: 1.3;
   letter-spacing: 0.02em;
-  margin: 0;
 }
 
 p,
 ul,
-ol {
+ol,
+dl {
   margin: 0 0 16px;
 }
 
@@ -83,16 +107,20 @@ b {
 }
 
 a {
-  color: var(--link);
+  color: var(--ink);
   text-underline-offset: 3px;
 }
 a:hover {
   text-decoration-thickness: 2px;
 }
 :focus-visible {
-  outline: 2px solid var(--link);
+  outline: 3px solid var(--coral);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
+}
+
+[id] {
+  scroll-margin-top: 24px;
 }
 
 .wrap {
@@ -102,103 +130,426 @@ a:hover {
   padding: 0 var(--gutter);
 }
 
-/* PC（2026-12-03 Ko：PC のブラウザで細い）：外枠を 1080px まで広げる */
-@media (min-width: 1024px) {
-  :root {
-    --max: 1080px;
-    --gutter: 40px;
-  }
-}
-
-/* 英字の小見出し（INDIE APP STUDIO / APPS / CONTACT など） */
-.eyebrow {
-  display: block;
-  margin: 0 0 12px;
-  color: var(--eyebrow);
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  line-height: 1.6;
-}
-
-/* セクション見出し */
-.section {
-  margin-top: 72px;
-}
-.section-title {
-  font-size: 1.5rem;
-  margin-bottom: 24px;
-}
-
-.lead {
-  max-width: 40em;
-  color: var(--text-sub);
-  font-size: 1.05rem;
-}
-.muted {
-  color: var(--text-mute);
-}
-.small {
-  font-size: 0.875rem;
-}
-
-/* 小さな印（Android／iOS／準備中） */
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.tag {
-  display: inline-block;
-  padding: 0 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--text-sub);
-  font-size: 0.75rem;
-  line-height: 1.8;
+/* 読み上げだけに出す文字 */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
-/* リンクの並び */
-.link-list {
-  list-style: none;
-  padding: 0;
+/* 行の折り返しを整える */
+h1,
+h2,
+h3 {
+  word-break: auto-phrase;
+  text-wrap: balance;
 }
-.link-list li + li {
-  margin-top: 8px;
+p,
+li,
+dd {
+  text-wrap: pretty;
 }
 
-/* 言語の切り替え（アプリのプライバシーポリシー・サポートの日本語版⇔英語版。lead の下に小さく） */
-.lang-switch {
-  margin: 0 0 8px;
-  font-size: 0.875rem;
+/* ───── 聞く道具の部品（飾り。どれも aria-hidden で使う） ───── */
+
+/* チャンネル番号：小さな液晶のチップ */
+.ch {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 1px 9px 2px;
+  border: var(--bw) solid var(--ink);
+  border-radius: 8px;
+  background: var(--lcd);
+  color: var(--lcd-text);
+  box-shadow: 3px 3px 0 var(--coral);
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 1rem;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+}
+.ch small {
+  color: var(--lcd-dim);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+}
+
+/* レベルメーター */
+.meter {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+.meter i {
+  width: 3px;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--lcd-text);
+  transform-origin: bottom;
+  animation: level 1.1s ease-in-out infinite alternate;
+}
+.meter i:nth-child(3n + 1) {
+  height: 55%;
+}
+.meter i:nth-child(3n + 2) {
+  height: 85%;
+  animation-duration: 0.8s;
+}
+.meter i:nth-child(4n) {
+  height: 40%;
+  animation-duration: 1.4s;
+  animation-delay: -0.3s;
+}
+.meter i:nth-child(5n + 1) {
+  animation-delay: -0.6s;
+}
+.meter-ink {
+  height: 12px;
+  gap: 2px;
+}
+.meter-ink i {
+  width: 2.5px;
+  background: var(--ink);
+}
+@keyframes level {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.blink {
+  color: var(--lcd-text);
+  animation: blink 1.6s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* 液晶の窓 */
+.lcd {
+  position: relative;
+  border: var(--bw-lg) solid var(--ink);
+  border-radius: 14px;
+  background: var(--lcd);
+  color: var(--lcd-text);
+  overflow: hidden;
+}
+.lcd::after {
+  /* 走査線 */
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px);
+}
+.lcd-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--lcd-dim);
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+}
+.lcd-status .meter {
+  margin-left: auto;
+}
+
+/* チャンネル番号と「フルボイス」などの音のチップを並べる行 */
+.cue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 0 0 10px;
+}
+.voice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 1px 12px 1px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+/* ───── 吹き出し（アプリの一言・お問い合わせ） ───── */
+.say {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding: 12px 18px;
+  border: var(--bw) solid var(--ink);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  word-break: auto-phrase;
+}
+.say::before {
+  /* しっぽ（左から） */
+  content: '';
+  position: absolute;
+  left: -9px;
+  top: 16px;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border-left: var(--bw) solid var(--ink);
+  border-bottom: var(--bw) solid var(--ink);
+  transform: rotate(45deg);
+}
+/* 文ごとの塊（PC は文の切れ目で折り返す） */
+.sent {
+  display: contents;
+}
+@media (min-width: 1024px) {
+  .sent {
+    display: inline-block;
+  }
+}
+.say-lg {
+  display: block;
+  max-width: 34em;
+  padding: 18px 24px;
+  border-radius: 24px;
+  font-size: 1.0625rem;
+}
+/* しっぽ（上から） */
+.say-up::before {
+  left: 34px;
+  top: -9px;
+  border-bottom: 0;
+  border-top: var(--bw) solid var(--ink);
+}
+/* しっぽ（下へ） */
+.say-down::before {
+  left: 40px;
+  top: auto;
+  bottom: -9px;
+  border-left: 0;
+  border-right: var(--bw) solid var(--ink);
+}
+
+/* ───── 見出し：傾いた付箋 ───── */
+.tag-h {
+  display: inline-block;
+  margin: 0 0 32px 4px;
+  padding: 0.1em 0.6em 0.14em;
+  border: var(--bw-lg) solid var(--ink);
+  border-radius: 14px;
+  background: var(--yellow);
+  box-shadow: 5px 5px 0 var(--ink);
+  font-size: clamp(1.5rem, 5.5vw, 2.125rem);
+  transform: rotate(-2deg);
+}
+.tag-white {
+  background: var(--white);
+}
+/* 控えめ（サポート・文章だけのページ） */
+.tag-quiet {
+  background: var(--white);
+  border-width: var(--bw);
+  box-shadow: var(--shadow-sm);
+  transform: rotate(-1deg);
+  font-size: clamp(1.375rem, 5vw, 1.75rem);
+}
+
+/* ───── パステルの全幅の帯（アプリごと） ───── */
+.band {
+  padding: 44px 0 34px;
+  background: var(--band);
+  border-block: var(--bw-lg) solid var(--ink);
+  overflow-x: clip;
+}
+.band + .band {
+  border-top: 0;
+}
+.band-pink {
+  --band: var(--pink);
+}
+.band-mint {
+  --band: var(--mint);
+}
+.band-apricot {
+  --band: var(--apricot);
+}
+.band-yellow {
+  --band: var(--yellow);
+}
+@media (min-width: 1024px) {
+  .band {
+    padding: 68px 0 52px;
+  }
+}
+
+/* ───── ステッカーのアイコン（中身は AppIcon） ───── */
+.sticker-icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  border: var(--bw-lg) solid var(--ink);
+  border-radius: 26%;
+  background: var(--white);
+  box-shadow: 4px 4px 0 var(--ink);
+  overflow: hidden;
+  transform: rotate(-4deg);
+  transition: transform 0.12s;
+}
+/* AppIcon の .icon（scoped の --size の指定より強く） */
+.sticker-icon img.icon,
+.sticker-icon span.icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 0;
+}
+
+/* ───── 丸いボタン ───── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 8px 20px;
+  border: var(--bw) solid var(--ink);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+}
+.pill:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.pill-ink {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 4px 4px 0 var(--coral);
+}
+.pill-ink:hover {
+  box-shadow: 2px 2px 0 var(--coral);
+}
+
+/* リンクの並び（サポート・ポリシーへ）：線を控えめにした一覧 */
+.link-list {
+  max-width: 560px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1.5px solid var(--line);
+}
+.link-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 6px;
+  border-bottom: 1.5px solid var(--line);
+  font-weight: 700;
+  text-decoration: none;
+}
+.link-list a::after {
+  content: '→';
+  content: '→' / '';
+  color: var(--ink-sub);
+  transition: transform 0.12s;
+}
+.link-list a:hover {
+  background: var(--white);
+}
+.link-list a:hover::after {
+  transform: translateX(4px);
 }
 
 /* 商標などの小さな注記 */
 .notice {
-  margin-top: 48px;
-  color: var(--text-mute);
+  margin-top: 24px;
+  color: var(--ink-sub);
   font-size: 0.8rem;
+  line-height: 1.7;
 }
 
-/* 文書（プライバシーポリシー・サポートなど、Markdown の本文） */
-/* 文章だけのページ（プライバシーポリシー・サポート）は PC でも 1 行を長くしすぎない */
-.prose {
-  max-width: var(--prose-max);
+/* ───── 文章だけのページ（プライバシーポリシー・サポート・404） ───── */
+.doc {
+  max-width: calc(var(--prose-max) + var(--gutter) * 2);
+  padding-top: 40px;
+  padding-bottom: 88px;
 }
+@media (min-width: 1024px) {
+  .doc {
+    padding-top: 64px;
+    padding-bottom: 112px;
+  }
+}
+.doc > h1 {
+  margin-bottom: 20px;
+}
+/* 見出しの下の、アプリ名と日付など */
+.doc-sub {
+  margin: 0 0 8px;
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+.doc-meta {
+  margin: 0 0 32px;
+  color: var(--ink-sub);
+  font-size: 0.875rem;
+}
+/* 言語の切り替え（日本語版⇔英語版） */
+.lang-switch {
+  margin: 0 0 8px;
+  font-size: 0.875rem;
+}
+.lang-switch a {
+  display: inline-block;
+  padding: 0 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+}
+.lang-switch a:hover {
+  background: var(--yellow-soft);
+}
+
+/* Markdown の本文 */
 .prose h2 {
-  font-size: 1.25rem;
   margin: 48px 0 16px;
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1.5px solid var(--line);
+  font-size: 1.25rem;
 }
 .prose h3 {
-  font-size: 1.05rem;
   margin: 32px 0 8px;
+  font-size: 1.05rem;
 }
 .prose ul,
 .prose ol {
@@ -207,24 +558,84 @@ a:hover {
 .prose li + li {
   margin-top: 6px;
 }
-.prose .link-list {
+.prose ul.link-list {
   padding-left: 0;
 }
+.prose .link-list li + li {
+  margin-top: 0;
+}
 .prose details {
-  background: var(--surface);
-  border-radius: var(--radius-sm);
-  padding: 14px 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
 }
 .prose details + details {
   margin-top: 12px;
 }
 .prose summary {
+  position: relative;
+  padding: 14px 48px 14px 18px;
   font-weight: 700;
+  line-height: 1.6;
   cursor: pointer;
+  list-style: none;
+}
+.prose summary::-webkit-details-marker {
+  display: none;
+}
+.prose summary::after {
+  /* 開け閉めの印 */
+  content: '+';
+  content: '+' / '';
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  font-weight: 700;
+  line-height: 1;
+}
+.prose details[open] summary::after {
+  content: '−';
+  content: '−' / '';
+}
+.prose summary:hover {
+  background: var(--yellow-soft);
+  border-radius: 13px;
 }
 .prose details[open] summary {
-  margin-bottom: 12px;
+  border-bottom: 1.5px solid var(--line);
+}
+.prose details > :not(summary) {
+  margin-left: 18px;
+  margin-right: 18px;
+}
+.prose details > :nth-child(2) {
+  margin-top: 14px;
 }
 .prose details > :last-child {
-  margin-bottom: 0;
+  margin-bottom: 16px;
+}
+.doc .back {
+  margin-top: 56px;
+}
+
+/* 動くものは、減らす設定なら止める */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .meter i,
+  .blink {
+    animation: none;
+  }
+  .pill,
+  .sticker-icon,
+  .link-list a::after {
+    transition: none;
+  }
 }

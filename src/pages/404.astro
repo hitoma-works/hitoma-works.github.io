@@ -3,15 +3,16 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base title="ページが見つかりません" description="お探しのページは見つかりませんでした。" noindex>
-  <p class="eyebrow">404 NOT FOUND</p>
-  <h1>ページが見つかりません</h1>
-  <p class="lead">お探しのページは、移動したか削除された可能性があります。</p>
-  <p><a href="/">ホームへ戻る</a></p>
+  <div class="wrap doc">
+    <h1 class="tag-h tag-quiet">ページが見つかりません</h1>
+    <p class="lead">お探しのページは、移動したか削除された可能性があります。</p>
+    <p><a class="pill" href="/">ホームへ戻る <span aria-hidden="true">→</span></a></p>
+  </div>
 </Base>
 
 <style>
-  h1 {
-    font-size: 1.75rem;
-    margin-bottom: 16px;
+  .lead {
+    margin-bottom: 32px;
+    color: var(--ink-sub);
   }
 </style>

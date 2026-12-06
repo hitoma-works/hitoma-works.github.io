@@ -17,10 +17,9 @@ const nameEn = app.data.nameEn!;
 ---
 
 <Base title={`Support | ${nameEn}`} description={doc.data.description} lang="en">
-  <article class="prose">
-    <p class="eyebrow">SUPPORT</p>
-    <h1>Support</h1>
-    <p class="lead">{nameEn}</p>
+  <article class="wrap doc prose">
+    <h1 class="tag-h tag-quiet">Support</h1>
+    <p class="doc-sub">{nameEn}</p>
     <p class="lang-switch">
       <a href={supportUrl(app.id)} hreflang="ja" lang="ja">日本語</a>
     </p>
@@ -34,12 +33,3 @@ const nameEn = app.data.nameEn!;
   </article>
 </Base>
 
-<style>
-  h1 {
-    font-size: 1.75rem;
-    margin-bottom: 8px;
-  }
-  .back {
-    margin-top: 48px;
-  }
-</style>

@@ -1,5 +1,6 @@
 ---
 import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import AppIcon from '../../../components/AppIcon.astro';
@@ -10,117 +11,429 @@ import { getApps, privacyUrl, supportUrl, type App } from '../../../lib/apps';
 
 export const getStaticPaths = (async () => {
   const apps = await getApps();
-  return apps.map((app) => ({ params: { slug: app.id }, props: { app } }));
+  return apps.map((app, i) => ({ params: { slug: app.id }, props: { app, channel: i + 1 } }));
 }) satisfies GetStaticPaths;
 
-const { app } = Astro.props as { app: App };
-const { name, subtitle, tagline, description, requirements, notice, storeLinks } = app.data;
+const { app, channel } = Astro.props as { app: App; channel: number };
+const { name, subtitle, tagline, description, requirements, notice, storeLinks, color, voice, specs, screenshots } =
+  app.data;
 const { Content } = await render(app);
+const ch = String(channel).padStart(2, '0');
+const sentences = tagline
+  .split('。')
+  .map((s) => s.trim())
+  .filter(Boolean)
+  .map((s) => `${s}。`);
+// 右の 2 台の端末：1 枚目を手前、2 枚目を奥
+const [front, back] = screenshots;
 ---
 
 <Base title={subtitle ? `${name} ― ${subtitle}` : name} description={description}>
-  <section class="hero">
-    <AppIcon slug={app.id} name={name} size={88} eager />
-    <h1>{name}{subtitle && <span class="subtitle">{subtitle}</span>}</h1>
-    <p class="lead">{tagline}</p>
-    {/* まだ出していないアプリは「準備中」を一番上に並べない（下のダウンロードの欄だけ） */}
-    {(storeLinks.googlePlay || storeLinks.appStore) && (
-      <div class="hero-stores">
-        <StoreButtons app={app} />
+  <section class={`band band-${color} app-hero`}>
+    <div class="wrap app-hero-grid">
+      <div class="app-hero-text">
+        <p class="crumbs"><a href="/#apps">アプリ</a> <span aria-hidden="true">/</span> {name}</p>
+        <p class="cue">
+          <span class="ch" aria-hidden="true"><small>CH</small>{ch}</span>
+          {
+            voice && (
+              <span class="voice">
+                <span class="meter meter-ink" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                {voice}
+              </span>
+            )
+          }
+        </p>
+        <div class="app-id">
+          <span class="sticker-icon"><AppIcon slug={app.id} name={name} size={108} eager /></span>
+          <h1>{name}{subtitle && <span class="subtitle">{subtitle}</span>}</h1>
+        </div>
+        <p class="say say-lg say-up">{sentences.map((s) => <span class="sent">{s}</span>)}</p>
+        {
+          specs && specs.length > 0 && (
+            <div class="lcd spec-lcd">
+              <div class="lcd-status" aria-hidden="true">
+                <span class="blink">▶</span>
+                <span>CH {ch}</span>
+                <span class="meter">{Array.from({ length: 9 }, () => <i />)}</span>
+              </div>
+              <dl class="specs">
+                {specs.map((s) => (
+                  <div>
+                    <dt>{s.label}</dt>
+                    <dd>
+                      {s.value.split('／').map((part, i, all) => (
+                        <span class="seg">{i < all.length - 1 ? `${part}／` : part}</span>
+                      ))}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )
+        }
+        {/* まだ出していないアプリは「準備中」を一番上に並べない（下のダウンロードの帯だけ） */}
+        {(storeLinks.googlePlay || storeLinks.appStore) && <StoreButtons app={app} />}
       </div>
-    )}
+      {
+        front && (
+          <div class="stage" aria-hidden="true">
+            {back && <Image class="ph ph-back" src={back.src} alt="" width={480} loading="eager" />}
+            <Image class="ph ph-front" src={front.src} alt="" width={480} loading="eager" />
+          </div>
+        )
+      }
+    </div>
   </section>
 
-  <section class="section" aria-labelledby="screens">
-    <p class="eyebrow">SCREENS</p>
-    <h2 class="section-title" id="screens">画面</h2>
-    <Screenshots app={app} eagerCount={4} />
+  <section class="block" aria-labelledby="screens">
+    <div class="wrap">
+      <h2 class="tag-h" id="screens">画面</h2>
+      <Screenshots app={app} eagerCount={4} />
+    </div>
   </section>
 
-  <section class="section" aria-labelledby="features">
-    <p class="eyebrow">FEATURES</p>
-    <h2 class="section-title" id="features">特長</h2>
-    <div class="features">
-      <Content />
+  <section class="block" aria-labelledby="features">
+    <div class="wrap">
+      <h2 class="tag-h" id="features">特長</h2>
+      <div class="features">
+        <Content />
+      </div>
     </div>
   </section>
 
   {
     app.data.video && (
-      <section class="section" aria-labelledby="video">
-        <p class="eyebrow">VIDEO</p>
-        <h2 class="section-title" id="video">紹介動画</h2>
-        <Video app={app} />
+      <section class="block" aria-labelledby="video">
+        <div class="wrap">
+          <h2 class="tag-h" id="video">紹介動画</h2>
+          <Video app={app} />
+        </div>
       </section>
     )
   }
 
-  <section class="section" aria-labelledby="download">
-    <p class="eyebrow">DOWNLOAD</p>
-    <h2 class="section-title" id="download">ダウンロード</h2>
-    <StoreButtons app={app} />
-    {requirements && <p class="muted small req">{requirements}</p>}
+  <section class="band band-yellow download" aria-labelledby="download">
+    <div class="wrap download-grid">
+      <div>
+        <h2 class="tag-h tag-white" id="download">ダウンロード</h2>
+        {requirements && <p class="req">{requirements}</p>}
+      </div>
+      <StoreButtons app={app} />
+    </div>
   </section>
 
-  <section class="section" aria-labelledby="links">
-    <p class="eyebrow">SUPPORT</p>
-    <h2 class="section-title" id="links">サポート</h2>
-    <ul class="link-list">
-      <li><a href={supportUrl(app.id)}>サポート・よくある質問</a></li>
-      <li><a href={privacyUrl(app.id)}>プライバシーポリシー</a></li>
-    </ul>
+  <section class="block last support" aria-labelledby="links">
+    <div class="wrap">
+      <h2 class="tag-h tag-quiet" id="links">サポート</h2>
+      <ul class="link-list">
+        <li><a href={supportUrl(app.id)}>サポート・よくある質問</a></li>
+        <li><a href={privacyUrl(app.id)}>プライバシーポリシー</a></li>
+      </ul>
+      {notice && <p class="notice">{notice}</p>}
+    </div>
   </section>
-
-  {notice && <p class="notice">{notice}</p>}
 </Base>
 
 <style>
-  .hero + .section {
+  /* ───── 上：パステルの帯に、名前・一言の吹き出し・仕様の液晶パネル、右に 2 台の端末 ───── */
+  .app-hero {
+    padding: 28px 0 40px;
+    border-top: 0;
+  }
+  .crumbs {
+    margin: 0 0 22px;
+    color: var(--ink-sub);
+    font-size: 0.8125rem;
+  }
+  .crumbs a {
+    color: var(--ink-sub);
+  }
+  .app-hero .cue {
+    margin-bottom: 14px;
+  }
+  .app-id {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .app-id h1 {
+    min-width: 0;
+    font-size: clamp(2.1rem, 9.5vw, 4rem);
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .subtitle {
+    display: block;
+    margin-top: 8px;
+    color: var(--ink-sub);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    white-space: normal;
+  }
+  .app-hero .say-up {
+    margin: 26px 0 0;
+  }
+  .app-hero-text > :global(.stores) {
+    margin-top: 28px;
+  }
+  .spec-lcd {
+    max-width: 520px;
+    margin: 26px 0 0;
+    padding: 12px 18px 4px;
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .specs {
+    margin: 8px 0 0;
+  }
+  .specs div {
+    display: grid;
+    grid-template-columns: 3.4em minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 9px 0;
+    border-top: 1px dashed var(--lcd-rule);
+  }
+  .specs dt {
+    color: var(--lcd-dim);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+  }
+  .specs dd {
+    margin: 0;
+    color: var(--lcd-text);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    word-break: auto-phrase;
+  }
+  /* 「Android 8.0 以上／iOS 17 以上（予定）」は ／ の区切りごとにまとめて折り返す */
+  .specs .seg {
+    display: inline-block;
+  }
+  .stage {
+    position: relative;
+    height: 410px;
     margin-top: 8px;
   }
-  .hero h1 {
-    font-size: clamp(1.75rem, 7vw, 2.25rem);
-    margin: 12px 0 8px;
+  .stage::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(84%, 440px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border: var(--bw-lg) solid var(--ink);
+    border-radius: 50%;
+    background: var(--white);
   }
-  .hero h1 .subtitle {
-    display: block;
-    margin-top: 4px;
-    font-family: var(--font-body, inherit);
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: 0;
-    color: var(--text-sub);
+  .ph {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 146px;
+    border: var(--bw-lg) solid var(--ink);
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
   }
-  .hero-stores {
-    margin-bottom: 12px;
+  .ph-front {
+    z-index: 2;
+    transform: translate(-30%, -50%) rotate(4deg);
   }
-  .req {
-    margin-top: 12px;
+  .ph-back {
+    transform: translate(-92%, -46%) rotate(-7deg);
   }
-  /* 本文（Markdown）の箇条書き：- **見出し**説明 */
-  .features :global(ul) {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 12px;
+  /* 1 枚だけのときは真ん中に */
+  .ph-front:only-child {
+    transform: translate(-50%, -50%) rotate(4deg);
   }
-  @media (min-width: 900px) {
-    .features :global(ul) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+  @media (min-width: 1024px) {
+    .app-hero {
+      padding: 48px 0;
+    }
+    .app-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 40px;
+    }
+    .app-id :global(.icon) {
+      width: 108px;
+      height: 108px;
+    }
+    .app-id h1 {
+      font-size: 4rem;
+    }
+    .subtitle {
+      font-size: 1rem;
+    }
+    .spec-lcd {
+      padding: 14px 22px 6px;
+    }
+    .specs div {
+      grid-template-columns: 4em minmax(0, 1fr);
+    }
+    .specs dd {
+      font-size: 1rem;
+    }
+    .stage {
+      height: 640px;
+      margin-top: 0;
+    }
+    .ph {
+      width: 236px;
+      border-radius: 32px;
+      box-shadow: 10px 10px 0 var(--ink);
     }
   }
+
+  /* ───── 各段 ───── */
+  .block {
+    padding-top: 80px;
+    overflow-x: clip;
+  }
+  .block.last {
+    padding-bottom: 96px;
+  }
+  @media (min-width: 1024px) {
+    .block {
+      padding-top: 104px;
+    }
+    .block.last {
+      padding-bottom: 120px;
+    }
+  }
+
+  /* 特長：本文（Markdown）の箇条書き「- **見出し**説明」を、パステルのカードに液晶チップの番号で */
+  .features :global(ul) {
+    display: grid;
+    gap: 34px 20px;
+    margin: 0;
+    padding: 18px 0 0;
+    list-style: none;
+    counter-reset: feature;
+  }
   .features :global(li) {
-    padding: 18px 20px;
-    border-radius: var(--radius-sm);
-    background: var(--surface);
+    position: relative;
+    padding: 32px 22px 24px;
+    border: var(--bw) solid var(--ink);
+    border-radius: 22px;
+    background: var(--white);
+    box-shadow: 6px 6px 0 var(--ink);
+    color: var(--ink-sub);
+    font-size: 0.9375rem;
+    line-height: 1.85;
+    counter-increment: feature;
+  }
+  .features :global(li:nth-child(3n + 1)) {
+    background: var(--pink);
+  }
+  .features :global(li:nth-child(3n + 2)) {
+    background: var(--mint);
+  }
+  .features :global(li:nth-child(3n)) {
+    background: var(--yellow-soft);
+  }
+  .features :global(li::before) {
+    /* 番号は飾り（読み上げない） */
+    content: counter(feature, decimal-leading-zero);
+    content: counter(feature, decimal-leading-zero) / '';
+    position: absolute;
+    top: -18px;
+    left: 18px;
+    padding: 1px 10px 2px;
+    border: var(--bw) solid var(--ink);
+    border-radius: 9px;
+    background: var(--lcd);
+    color: var(--lcd-text);
+    box-shadow: 3px 3px 0 var(--coral);
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 1.125rem;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    transform: rotate(-3deg);
   }
   .features :global(li strong) {
     display: block;
-    margin-bottom: 4px;
+    margin-bottom: 8px;
+    color: var(--ink);
     font-family: var(--font-heading);
     font-weight: 900;
-    font-size: 1.05rem;
+    font-size: 1.15rem;
+    line-height: 1.5;
+    word-break: auto-phrase;
+  }
+  @media (min-width: 768px) {
+    .features :global(ul) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .features :global(li:last-child:nth-child(odd)) {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 1024px) {
+    .features :global(ul) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 44px 28px;
+    }
+    .features :global(li) {
+      padding: 36px 26px 28px;
+    }
+    .features :global(li:last-child:nth-child(odd)) {
+      grid-column: auto;
+    }
+    .features :global(li:last-child:nth-child(3n + 1)) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* ───── ダウンロード：黄色の帯 ───── */
+  .download {
+    margin-top: 88px;
+    padding: 52px 0;
+  }
+  .download-grid {
+    display: grid;
+    gap: 22px;
+  }
+  .download .tag-h {
+    margin-bottom: 18px;
+  }
+  .req {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    word-break: auto-phrase;
+  }
+  @media (min-width: 1024px) {
+    .download {
+      margin-top: 112px;
+      padding: 64px 0;
+    }
+    .download-grid {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+  }
+
+  /* ───── サポート：線と色を控えめに ───── */
+  .support .tag-h {
+    margin-bottom: 24px;
+  }
+  .support .notice {
+    margin-top: 28px;
   }
 </style>

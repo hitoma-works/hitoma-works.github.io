@@ -31,6 +31,18 @@ screenshots:
   - src: ../../../assets/apps/aorist/10.png
     alt: ホーム画面のウィジェットに、次のタスクとぷくの顔
 requirements: Android 8.0 以上、iOS 17 以上の iPhone に対応する予定です。
+# 見た目：帯の色・音のチップ・仕様の液晶パネル
+color: apricot
+voice: ぷくの声
+specs:
+  - label: 料金
+    value: 無料
+  - label: 広告
+    value: なし
+  - label: 登録
+    value: アカウントなし
+  - label: 対応
+    value: Android 8.0 以上／iOS 17 以上（予定）
 privacyEstablished: 2026-12-03
 privacyUpdated: 2026-12-03
 order: 3

@@ -31,6 +31,18 @@ screenshots:
   - src: ../../../assets/apps/nagara-eikaiwa/6.png
     alt: 統計。連続日数、聞いた例文、定着度
 requirements: Android 10 以上、iOS 26 以上の iPhone に対応しています。
+# 見た目：帯の色・音のチップ・仕様の液晶パネル
+color: mint
+voice: フルボイス
+specs:
+  - label: 収録
+    value: 日常とビジネスの 2,400 例文
+  - label: 料金
+    value: 一部無料・残りは買い切り
+  - label: 広告
+    value: なし
+  - label: 対応
+    value: Android 10 以上／iOS 26 以上
 privacyEstablished: 2026-11-18
 privacyUpdated: 2026-11-18
 order: 1.5

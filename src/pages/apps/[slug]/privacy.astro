@@ -16,10 +16,9 @@ const hasEn = await hasEnglishDocs(app.id);
 ---
 
 <Base title={`プライバシーポリシー | ${app.data.name}`} description={doc.data.description}>
-  <article class="prose">
-    <p class="eyebrow">PRIVACY POLICY</p>
-    <h1>プライバシーポリシー</h1>
-    <p class="lead">{app.data.name}</p>
+  <article class="wrap doc prose">
+    <h1 class="tag-h tag-quiet">プライバシーポリシー</h1>
+    <p class="doc-sub">{app.data.name}</p>
     {
       hasEn && (
         <p class="lang-switch">
@@ -27,7 +26,7 @@ const hasEn = await hasEnglishDocs(app.id);
         </p>
       )
     }
-    <p class="meta">
+    <p class="doc-meta">
       制定日：{formatDate(app.data.privacyEstablished)}<br />
       最終改定日：{formatDate(app.data.privacyUpdated)}
     </p>
@@ -41,20 +40,3 @@ const hasEn = await hasEnglishDocs(app.id);
   </article>
 </Base>
 
-<style>
-  h1 {
-    font-size: 1.75rem;
-    margin-bottom: 8px;
-  }
-  .lead {
-    margin-bottom: 8px;
-  }
-  .meta {
-    color: var(--text-mute);
-    font-size: 0.875rem;
-    margin-bottom: 32px;
-  }
-  .back {
-    margin-top: 48px;
-  }
-</style>

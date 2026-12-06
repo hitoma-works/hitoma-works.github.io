@@ -11,8 +11,8 @@ interface Props {
   eagerCount?: number;
 }
 
-/** サムネイルの書き出し幅（画面では 150〜180px なので 2 倍で足りる） */
-const THUMB_WIDTH = 360;
+/** サムネイルの書き出し幅（画面では 150〜214px なので 2 倍で足りる） */
+const THUMB_WIDTH = 440;
 /** 拡大したときの書き出し幅（元画像より大きくはしない） */
 const FULL_WIDTH = 660;
 
@@ -197,15 +197,19 @@ const multiple = items.length > 1;
 </script>
 
 <style>
+  /* 画面の画像のレール：外枠の左から画面の右端まで流し、少しずつ傾けて貼る（D+） */
   .shots-block {
-    --shot-radius: 18px;
+    --shot-radius: 20px;
   }
   .shots {
     display: flex;
-    gap: 12px;
+    gap: 18px;
+    margin: 0 calc(50% - 50vw) 0 -8px;
+    padding: 14px var(--gutter) 22px 8px;
     overflow-x: auto;
-    padding-bottom: 8px;
     scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink) transparent;
   }
   .shot-link {
     display: block;
@@ -213,6 +217,11 @@ const multiple = items.length > 1;
     border-radius: var(--shot-radius);
     scroll-snap-align: start;
     cursor: zoom-in;
+    transform: rotate(-1.5deg);
+  }
+  .shot-link:nth-child(even),
+  .frame:nth-child(even) {
+    transform: rotate(1.5deg);
   }
   .shot-link:focus-visible {
     border-radius: var(--shot-radius);
@@ -221,24 +230,40 @@ const multiple = items.length > 1;
     flex: 0 0 auto;
     width: 150px;
     aspect-ratio: 9 / 19.5;
+    border: var(--bw) solid var(--ink);
     border-radius: var(--shot-radius);
+    box-shadow: var(--shadow);
     object-fit: cover;
-    scroll-snap-align: start;
+    background: var(--white);
   }
   .frame {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    color: var(--text-sub);
+    border-style: dashed;
+    box-shadow: none;
+    color: var(--ink-sub);
     font-size: 0.75rem;
     line-height: 1.6;
     text-align: center;
+    transform: rotate(-1.5deg);
+    scroll-snap-align: start;
   }
-  @media (min-width: 600px) {
+  @media (min-width: 768px) {
     .shot {
-      width: 180px;
+      width: 196px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .shots-block {
+      --shot-radius: 26px;
+    }
+    .shots {
+      gap: 24px;
+    }
+    .shot {
+      width: 214px;
+      box-shadow: 6px 6px 0 var(--ink);
     }
   }
 

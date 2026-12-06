@@ -37,36 +37,43 @@ const buttons = [
 </ul>
 
 <style>
+  /* 墨のボタンにコーラルのずらした影 */
   .stores {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-  .stores li {
-    flex: 1 1 128px;
-    max-width: 200px;
   }
   .store {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: 48px;
-    padding: 6px 16px;
-    border-radius: var(--radius-sm);
-    background: var(--store-bg);
-    color: #ffffff;
-    line-height: 1.3;
+    min-width: 136px;
+    min-height: 52px;
+    padding: 5px 16px;
+    border: var(--bw) solid var(--ink);
+    border-radius: 14px;
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: 4px 4px 0 var(--coral);
+    line-height: 1.25;
     text-decoration: none;
+    transition:
+      transform 0.08s,
+      box-shadow 0.08s;
+  }
+  .store:not(.soon):hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--coral);
   }
   .store small {
     font-size: 0.6875rem;
     opacity: 0.85;
   }
   .store span {
-    font-size: 1rem;
+    font-size: 1.0625rem;
     font-weight: 700;
     letter-spacing: 0.01em;
   }
@@ -76,11 +83,18 @@ const buttons = [
   .soon small {
     display: inline-block;
     align-self: flex-start;
+    margin-bottom: 2px;
     padding: 0 8px;
     border-radius: 999px;
-    background: #ffffff;
-    color: var(--store-bg);
+    background: var(--paper);
+    color: var(--ink);
     font-weight: 700;
+    line-height: 1.6;
     opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .store {
+      transition: none;
+    }
   }
 </style>

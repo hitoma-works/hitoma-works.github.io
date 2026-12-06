@@ -16,10 +16,9 @@ const hasEn = await hasEnglishDocs(app.id);
 ---
 
 <Base title={`サポート | ${app.data.name}`} description={doc.data.description}>
-  <article class="prose">
-    <p class="eyebrow">SUPPORT</p>
-    <h1>サポート</h1>
-    <p class="lead">{app.data.name}</p>
+  <article class="wrap doc prose">
+    <h1 class="tag-h tag-quiet">サポート</h1>
+    <p class="doc-sub">{app.data.name}</p>
     {
       hasEn && (
         <p class="lang-switch">
@@ -37,12 +36,3 @@ const hasEn = await hasEnglishDocs(app.id);
   </article>
 </Base>
 
-<style>
-  h1 {
-    font-size: 1.75rem;
-    margin-bottom: 8px;
-  }
-  .back {
-    margin-top: 48px;
-  }
-</style>
