@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import AppCard from '../components/AppCard.astro';
 import AppIcon from '../components/AppIcon.astro';
+import Phrases from '../components/Phrases.astro';
 import { appUrl, getApps } from '../lib/apps';
 import { SITE } from '../lib/site';
 
@@ -30,7 +31,7 @@ const platforms = (['Android', 'iOS'] as const).filter((p) => apps.some((a) => a
           <span class="b b2">ちょうどいい</span>
           <span class="b b3">アプリを。</span>
         </h1>
-        <p class="lead">{SITE.description}</p>
+        <p class="lead"><Phrases text={SITE.description} /></p>
 
         <div class="player">
           <div class="lcd" aria-hidden="true">
@@ -57,7 +58,6 @@ const platforms = (['Android', 'iOS'] as const).filter((p) => apps.some((a) => a
                 ))
               }
             </div>
-            <span class="grille" aria-hidden="true"></span>
             <a class="play-btn" href="#apps">
               <span class="play-face" aria-hidden="true"></span>
               <span class="play-label">アプリを見る</span>
@@ -116,7 +116,9 @@ const platforms = (['Android', 'iOS'] as const).filter((p) => apps.some((a) => a
     <div class="wrap">
       <h2 class="tag-h" id="contact">お問い合わせ</h2>
       <p class="say say-lg say-down">
-        アプリやこのサイトについてのお問い合わせは、メールでお送りください。<br />アプリの新着やアップデートは X&nbsp;でもお知らせしています。
+        <Phrases text="アプリやこのサイトについてのお問い合わせは、メールでお送りください。" /><br /><Phrases
+          text="アプリの新着やアップデートは X でもお知らせしています。"
+        />
       </p>
       <div class="contact-actions">
         <a class="pill pill-ink" href={`mailto:${SITE.email}`}>{SITE.email}</a>
@@ -191,7 +193,8 @@ const platforms = (['Android', 'iOS'] as const).filter((p) => apps.some((a) => a
     color: var(--ink-sub);
     font-size: 1rem;
     line-height: 1.9;
-    word-break: auto-phrase;
+    word-break: keep-all; /* 文節（<Phrases>）の区切りでだけ改行 */
+    overflow-wrap: anywhere;
     text-wrap: balance;
   }
 
@@ -281,17 +284,9 @@ const platforms = (['Android', 'iOS'] as const).filter((p) => apps.some((a) => a
   .preset:hover .sticker-icon {
     transform: rotate(0deg) translateY(-2px);
   }
-  .grille {
-    flex: 0 0 auto;
-    width: 50px;
-    height: 50px;
-    margin-left: auto;
-    border: var(--bw) solid var(--ink);
-    border-radius: 50%;
-    background: var(--paper) radial-gradient(circle, var(--ink) 1.5px, transparent 2px) 1px 1px / 7px 7px;
-  }
   .play-btn {
     display: flex;
+    margin-left: auto;
     flex: 0 0 auto;
     flex-direction: column;
     align-items: center;
@@ -329,11 +324,7 @@ const platforms = (['Android', 'iOS'] as const).filter((p) => apps.some((a) => a
     line-height: 1.4;
     white-space: nowrap;
   }
-  /* 狭い画面ではスピーカーの網を隠して場所をあける */
   @media (max-width: 480px) {
-    .grille {
-      display: none;
-    }
     .player-keys {
       justify-content: space-between;
       gap: 10px;
@@ -431,10 +422,6 @@ const platforms = (['Android', 'iOS'] as const).filter((p) => apps.some((a) => a
     .sticker-icon.xs :global(.icon) {
       width: 52px;
       height: 52px;
-    }
-    .grille {
-      width: 56px;
-      height: 56px;
     }
     .play-face {
       width: 64px;

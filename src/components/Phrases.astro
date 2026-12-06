@@ -1,0 +1,16 @@
+---
+/**
+ * 日本語の短い文を文節ごとに区切り、区切りにだけ改行の候補（<wbr>）を入れる。
+ * 使う側の CSS に word-break: keep-all を付けると、文節の途中で改行しなくなる。
+ * （word-break: auto-phrase は Chrome だけで、iPhone の Safari では効かないため。2026-12-06 Ko「改行がおかしい」）
+ * 区切りは BudouX でビルドのときに決める。ブラウザには何も読み込まない。
+ */
+import { phrases } from '../lib/phrase';
+
+interface Props {
+  text: string;
+}
+const parts = phrases(Astro.props.text);
+---
+
+{parts.map((p, i) => (i === 0 ? p : <><wbr />{p}</>))}

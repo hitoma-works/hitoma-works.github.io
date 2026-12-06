@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import AppIcon from '../../../components/AppIcon.astro';
+import Phrases from '../../../components/Phrases.astro';
 import Screenshots from '../../../components/Screenshots.astro';
 import StoreButtons from '../../../components/StoreButtons.astro';
 import Video from '../../../components/Video.astro';
@@ -54,7 +55,7 @@ const [front, back] = screenshots;
           <span class="sticker-icon"><AppIcon slug={app.id} name={name} size={108} eager /></span>
           <h1>{name}{subtitle && <span class="subtitle">{subtitle}</span>}</h1>
         </div>
-        <p class="say say-lg say-up">{sentences.map((s) => <span class="sent">{s}</span>)}</p>
+        <p class="say say-lg say-up">{sentences.map((s) => <span class="sent"><Phrases text={s} /></span>)}</p>
         {
           specs && specs.length > 0 && (
             <div class="lcd spec-lcd">
@@ -123,7 +124,7 @@ const [front, back] = screenshots;
     <div class="wrap download-grid">
       <div>
         <h2 class="tag-h tag-white" id="download">ダウンロード</h2>
-        {requirements && <p class="req">{requirements}</p>}
+        {requirements && <p class="req"><Phrases text={requirements} /></p>}
       </div>
       <StoreButtons app={app} />
     </div>
@@ -416,7 +417,8 @@ const [front, back] = screenshots;
     margin: 0;
     font-size: 0.9375rem;
     font-weight: 700;
-    word-break: auto-phrase;
+    word-break: keep-all; /* 文節（<Phrases>）の区切りでだけ改行 */
+    overflow-wrap: anywhere;
   }
   @media (min-width: 1024px) {
     .download {

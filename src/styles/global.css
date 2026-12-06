@@ -306,7 +306,9 @@ dd {
   font-weight: 700;
   font-size: 0.9375rem;
   line-height: 1.7;
-  word-break: auto-phrase;
+  /* 文節（<Phrases> の <wbr>）の区切りでだけ改行する。auto-phrase は iPhone の Safari で効かないため */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 .say::before {
   /* しっぽ（左から） */

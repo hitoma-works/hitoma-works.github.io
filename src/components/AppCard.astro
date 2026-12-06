@@ -3,6 +3,7 @@
 // 一言の吹き出し、ストアのボタンと「詳しく見る」、画面の画像のレール（右端まで流す）
 import { appUrl, type App } from '../lib/apps';
 import AppIcon from './AppIcon.astro';
+import Phrases from './Phrases.astro';
 import Screenshots from './Screenshots.astro';
 import StoreButtons from './StoreButtons.astro';
 
@@ -53,7 +54,7 @@ const sentences = tagline
           {subtitle && <span class="subtitle">{subtitle}</span>}
         </h3>
       </div>
-      <p class="say">{sentences.map((s) => <span class="sent">{s}</span>)}</p>
+      <p class="say">{sentences.map((s) => <span class="sent"><Phrases text={s} /></span>)}</p>
       <div class="actions">
         <StoreButtons app={app} />
         <a class="pill" href={url}>詳しく見る <span aria-hidden="true">→</span></a>
