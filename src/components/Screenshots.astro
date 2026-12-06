@@ -315,10 +315,10 @@ const multiple = items.length > 1;
     }
   }
 
-  /* レールの左右ボタン（D+ の線と影の丸いボタン） */
+  /* レールの左右ボタン（D+ の線と影の丸いボタン）。レールが左右対称なので真ん中に（2026-12-06 Ko） */
   .rail-nav {
     display: flex;
-    justify-content: flex-end;
+    justify-content: center;
     gap: 12px;
     margin-top: 4px;
   }
@@ -339,8 +339,11 @@ const multiple = items.length > 1;
     cursor: pointer;
     transition: transform 0.1s, box-shadow 0.1s;
   }
-  .rail-btn:hover:not(:disabled) {
-    background: var(--yellow-soft);
+  /* スマホでは押したあと hover が残って黄色のままになるので、マウスのときだけ */
+  @media (hover: hover) {
+    .rail-btn:hover:not(:disabled) {
+      background: var(--yellow-soft);
+    }
   }
   .rail-btn:active:not(:disabled) {
     transform: translate(3px, 3px);
