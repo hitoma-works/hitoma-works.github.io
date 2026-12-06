@@ -7,6 +7,10 @@ platforms: [Android, iOS]
 storeLinks:
   googlePlay: https://play.google.com/store/apps/details?id=works.hitoma.nagaraeikaiwa
   appStore: https://apps.apple.com/jp/app/id6837166813
+# 紹介動画（YouTube。プライバシー強化モードで埋め込む。2026-12-07 Ko「ながら英会話にもYouTube動画入れて」）
+video:
+  url: https://www.youtube.com/watch?v=7bwofLNZBPU
+  alt: ながら英会話の紹介動画
 # 画面の画像（nagara-eikaiwa の docs/store_screenshots/out/ios-6.9 の説明付きの 12 枚を半分に縮めたもの。
 # 並びはながら英単語に合わせる＝ホーム・再生・○✕・収録・iPhone だけの 4 枚・聞き方・クイズ 2 つ・統計（②①③⑥⑩⑧⑨⑪⑦④⑤⑭）。2026-12-06 Ko「画像の順番ながら英単語に合わせたいな」）
 screenshots:
