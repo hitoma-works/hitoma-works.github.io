@@ -7,29 +7,28 @@ platforms: [Android, iOS]
 storeLinks:
   googlePlay: https://play.google.com/store/apps/details?id=works.hitoma.nagaraeikaiwa
   appStore: https://apps.apple.com/jp/app/id6837166813
-# 画面の画像（ストア用が決まるまで、nagara-eikaiwa の app/docs/screens_site_2026-11-18/ を写したもの。最初の聞き方「日本語から」の版）
+# 画面の画像（nagara-eikaiwa の docs/store_screenshots/out/ios-6.9 の説明付きの 10 枚を半分に縮めたもの。並びは App Store の ①⑦③②④⑤⑭⑧⑨⑩。2026-12-06 Ko「これだけ説明ないけどなおして」）
 screenshots:
   - src: ../../../assets/apps/nagara-eikaiwa/1.png
-    alt: ホーム。場面を選んで ▶ 聞くを押すだけで、例文を順に聞ける
+    alt: 会話ごと、聞き流す。英文・訳・相手の返し・解説までフルボイス
   - src: ../../../assets/apps/nagara-eikaiwa/2.png
-    alt: 日本語から。訳と解説を聞いて、英語で言ってみる
+    alt: 考えてから、英語を聞く。訳のあとに考える間、言ってみてから答え合わせ
   - src: ../../../assets/apps/nagara-eikaiwa/3.png
-    alt: 答え合わせ。英文と相手の返し、ていねい・くだけた言い方、解説まで音声で
+    alt: ○✕ だけで覚える。言えたら ○、まだなら ✕。イヤホンのボタンでも
   - src: ../../../assets/apps/nagara-eikaiwa/4.png
-    alt: 聞き方。日本語から・英語からなど 5 つから選べて、自分でも作れる
+    alt: 画面を見ずに、英会話。場面を選んで ▶ を押すだけ
   - src: ../../../assets/apps/nagara-eikaiwa/5.png
-    alt: 結果。言えなかった例文だけを、もう一度 ○✕ や聞き流しで
-  # 7〜10 は iPhone だけの 4 枚（nagara-eikaiwa の docs/store_screenshots/out/ios-6.9/8〜11 を半分に縮めたもの）
-  - src: ../../../assets/apps/nagara-eikaiwa/7.png
-    alt: ロック画面のライブアクティビティ。聞きながら、そのまま ○✕ で記録（iPhone）
-  - src: ../../../assets/apps/nagara-eikaiwa/8.png
-    alt: ホーム画面のウィジェット。例文カードを 1 文ずつ、○✕ で記録（iPhone）
-  - src: ../../../assets/apps/nagara-eikaiwa/9.png
-    alt: ながら見の小窓。ほかのアプリの上で、音を出さずに英文と訳を眺める（iPhone）
-  - src: ../../../assets/apps/nagara-eikaiwa/10.png
-    alt: ダイナミックアイランド。ほかのアプリを使いながら ○✕ で記録（iPhone）
+    alt: 相手の一言に、返事を選ぶ。英語を聞いて、3 つから選ぶ
   - src: ../../../assets/apps/nagara-eikaiwa/6.png
-    alt: 統計。連続日数、聞いた例文、定着度
+    alt: 日本語から、英語で言うと？ 日本語を聞いて、合う英文を 3 つから
+  - src: ../../../assets/apps/nagara-eikaiwa/7.png
+    alt: 続けた分が、目に見える。聞いた例文の数と定着度をグラフで
+  - src: ../../../assets/apps/nagara-eikaiwa/8.png
+    alt: ロック画面でも ○✕。聞きながら、そのまま記録（iPhone）
+  - src: ../../../assets/apps/nagara-eikaiwa/9.png
+    alt: ホーム画面に例文カード。ひらくたびに 1 文ずつ（iPhone）
+  - src: ../../../assets/apps/nagara-eikaiwa/10.png
+    alt: ほかのアプリの上でながら見。音を出さずに、英文と訳を眺める（iPhone）
 requirements: Android 10 以上、iOS 26 以上の iPhone に対応しています。
 # 見た目：帯の色・音のチップ・仕様の液晶パネル
 color: mint
