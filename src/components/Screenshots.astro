@@ -66,6 +66,23 @@ const multiple = items.length > 1;
   </div>
 
   {
+    multiple && (
+      <div class="rail-nav" hidden>
+        <button class="rail-btn rail-prev" type="button" aria-label="前の画面へ">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M15 4L7 12l8 8" />
+          </svg>
+        </button>
+        <button class="rail-btn rail-next" type="button" aria-label="次の画面へ">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M9 4l8 8-8 8" />
+          </svg>
+        </button>
+      </div>
+    )
+  }
+
+  {
     items.length > 0 && (
       <dialog class="lightbox" role="dialog" aria-label="スクリーンショットの拡大表示">
         <div class="lb-inner">
@@ -100,6 +117,30 @@ const multiple = items.length > 1;
 <script>
   /** 横に振り切ったと見なす距離（px） */
   const SWIPE_MIN = 40;
+
+  // レールの左右ボタン：見えている幅の 8 割ずつ送る。端では押せなくする。はみ出していなければ出さない
+  for (const block of document.querySelectorAll<HTMLElement>('.shots-block')) {
+    const rail = block.querySelector<HTMLElement>('.shots');
+    const nav = block.querySelector<HTMLElement>('.rail-nav');
+    if (!rail || !nav) continue;
+    const prev = nav.querySelector<HTMLButtonElement>('.rail-prev')!;
+    const next = nav.querySelector<HTMLButtonElement>('.rail-next')!;
+    const update = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      nav.hidden = max <= 4;
+      prev.disabled = rail.scrollLeft <= 4;
+      next.disabled = rail.scrollLeft >= max - 4;
+    };
+    const go = (dir: number) => {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      rail.scrollBy({ left: dir * rail.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    rail.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
 
   for (const block of document.querySelectorAll<HTMLElement>('.shots-block')) {
     const dialog = block.querySelector<HTMLDialogElement>('.lightbox');
@@ -264,6 +305,57 @@ const multiple = items.length > 1;
     .shot {
       width: 214px;
       box-shadow: 6px 6px 0 var(--ink);
+    }
+  }
+
+  /* レールの左右ボタン（D+ の線と影の丸いボタン） */
+  .rail-nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 4px;
+  }
+  .rail-nav[hidden] {
+    display: none;
+  }
+  .rail-btn {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: var(--bw) solid var(--ink);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .rail-btn:hover:not(:disabled) {
+    background: var(--yellow-soft);
+  }
+  .rail-btn:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+  .rail-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+    box-shadow: none;
+  }
+  .rail-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rail-btn {
+      transition: none;
     }
   }
 
