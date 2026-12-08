@@ -8,6 +8,10 @@ platforms: [Android, iOS]
 storeLinks:
   googlePlay: https://play.google.com/store/apps/details?id=works.hitoma.aorist
   appStore: https://apps.apple.com/jp/app/id6842823130
+# 紹介動画（YouTube。プライバシー強化モードで埋め込む。2026-12-08 Ko「youtubeとかhpの動画差し替えたい」「残り進めて」。12/8 12:00 公開）
+video:
+  url: https://www.youtube.com/watch?v=Wv0qrQxSfow
+  alt: アオリストの紹介動画
 # 画面の画像（Aorist の design/store_screens/out/ios-6.9 の 10 枚＝App Store と同じものを半分に縮めたもの。2026-12-04 Ko「iosとおなじでよくね？」。
 # 1.1（2026-12-07）で 9 枚目をカレンダーから「いつもの」に）
 screenshots:
