@@ -32,7 +32,7 @@ screenshots:
   - src: ../../../assets/apps/aorist/8.png
     alt: しつこさはゆるめ・ふつう・鬼の 3 段階。寝ている間は鳴らさない
   - src: ../../../assets/apps/aorist/9.png
-    alt: よく買うものは「いつもの」に登録して、押すだけで買い物リストに足せる
+    alt: 期限をカレンダーで見られる。端末のカレンダーの予定も並べて表示できる（見るだけ）
   - src: ../../../assets/apps/aorist/10.png
     alt: ホーム画面で、すぐ分かる。今日の日付、期限切れの件数と、近いタスク（ウィジェット）
 requirements: Android 8.0 以上、iOS 17 以上の iPhone に対応しています。
