@@ -57,7 +57,7 @@ faq:
   - q: 無料ですか？
     a: はい。すべての機能が無料で、広告もアカウント登録もありません。
 privacyEstablished: 2026-12-03
-privacyUpdated: 2026-12-14
+privacyUpdated: 2026-12-21
 order: 3
 ---
 
