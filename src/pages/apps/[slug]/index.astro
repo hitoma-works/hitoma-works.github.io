@@ -16,8 +16,21 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { app, channel } = Astro.props as { app: App; channel: number };
-const { name, subtitle, tagline, description, requirements, notice, storeLinks, color, voice, specs, screenshots } =
+const { name, subtitle, tagline, description, requirements, notice, storeLinks, color, voice, specs, screenshots, faq } =
   app.data;
+// よくある質問の構造化データ（AI の検索や Google が質問と答えとして読める形）
+const faqLd =
+  faq && faq.length > 0
+    ? JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faq.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      }).replace(/</g, '\\u003c')
+    : null;
 const { Content } = await render(app);
 const ch = String(channel).padStart(2, '0');
 const sentences = tagline
@@ -108,6 +121,25 @@ const [front, back] = screenshots;
       </div>
     </div>
   </section>
+
+  {
+    faq && faq.length > 0 && (
+      <section class="block" aria-labelledby="faq">
+        <div class="wrap">
+          <h2 class="tag-h" id="faq">よくある質問</h2>
+          <dl class="faq">
+            {faq.map((f) => (
+              <div>
+                <dt>{f.q}</dt>
+                <dd>{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+          <script type="application/ld+json" set:html={faqLd} />
+        </div>
+      </section>
+    )
+  }
 
   {
     app.data.video && (
@@ -398,6 +430,42 @@ const [front, back] = screenshots;
     }
     .features :global(li:last-child:nth-child(3n + 1)) {
       grid-column: 1 / -1;
+    }
+  }
+
+  /* ───── よくある質問：質問を太字、答えをその下に。線は控えめ ───── */
+  .faq {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+  }
+  .faq div {
+    padding: 18px 22px;
+    border: var(--bw) solid var(--ink);
+    border-radius: 18px;
+    background: var(--white);
+  }
+  .faq dt {
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.6;
+    word-break: auto-phrase;
+  }
+  .faq dt::before {
+    content: 'Q. ';
+    color: var(--coral);
+  }
+  .faq dd {
+    margin: 6px 0 0;
+    color: var(--ink-sub);
+    font-size: 0.9375rem;
+    line-height: 1.85;
+  }
+  @media (min-width: 1024px) {
+    .faq {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 24px;
     }
   }
 

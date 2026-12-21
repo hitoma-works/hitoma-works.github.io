@@ -50,6 +50,9 @@ const apps = defineCollection({
       voice: z.string().optional(),
       /** 仕様（アプリのページの液晶パネル。例：{ label: 収録, value: 約 3,600 語 }）。無ければパネルを出さない */
       specs: z.array(z.object({ label: z.string(), value: z.string() })).optional(),
+      /** よくある質問（アプリのページの「特長」の下に出し、FAQPage の構造化データにもする）。
+       *  人が ChatGPT などに聞きそうな形の質問にする（2026-12-21 Ko「足して」）。無ければ出さない */
+      faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
       /** 一覧の並び順（小さい順） */
       order: z.number().default(100),
       /** true ならサイトに出さない（一覧・紹介・ポリシー・サポート・サイトマップのどれも作らない）。md は残しておける */
