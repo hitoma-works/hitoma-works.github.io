@@ -22,6 +22,8 @@ const apps = defineCollection({
       nameEn: z.string().optional(),
       /** 副題（名前の後ろに小さく出す。例：ベストショットだけ残す写真整理）。無ければ出さない */
       subtitle: z.string().optional(),
+      /** 検索結果に出る紹介ページの題名（後ろに屋号が付く）。無ければ名前（と副題）。見出しは変わらない */
+      seoTitle: z.string().optional(),
       /** 一言（カードと紹介ページの見出しの下） */
       tagline: z.string(),
       /** 説明（カードの本文と、紹介ページの meta description） */
