@@ -5,19 +5,20 @@ import { SITE } from '../lib/site';
 
 const apps = await getApps();
 const githubPrivacy = 'https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement';
+const cloudflarePrivacy = 'https://www.cloudflare.com/ja-jp/privacypolicy/';
 ---
 
 <Base title="プライバシーポリシー" description="hitoma works のウェブサイトのプライバシーポリシーです。">
   <article class="wrap doc prose">
     <h1 class="tag-h tag-quiet">プライバシーポリシー</h1>
-    <p class="doc-meta">制定日：2026年9月28日</p>
+    <p class="doc-meta">制定日：2026年9月28日<br />最終改定日：2026年12月23日</p>
 
     <p>
       このページは、hitoma works のウェブサイト（hitoma.works）での情報の扱いについて説明します。各アプリでの扱いは、アプリごとのプライバシーポリシーをご覧ください。
     </p>
 
     <h2>アクセス解析・Cookie・広告</h2>
-    <p>このサイトは、アクセス解析ツール、Cookie、広告を使っていません。外部のフォントやスクリプトも読み込んでいません。</p>
+    <p>このサイトは、Cookie と広告を使っていません。ページに解析用のスクリプトを入れておらず、外部のフォントやスクリプトも読み込んでいません。</p>
     <p>
       ただし、アプリの紹介ページにある紹介動画は、YouTube の動画を「プライバシー強化モード」（youtube-nocookie.com）で埋め込んでいます。動画を再生すると、YouTube（Google）が Cookie などを使うことがあります。詳しくは <a
         href="https://policies.google.com/privacy?hl=ja">Google のプライバシーポリシー</a
@@ -28,7 +29,12 @@ const githubPrivacy = 'https://docs.github.com/ja/site-policy/privacy-policies/g
     <p>
       このサイトは GitHub Pages で公開しています。GitHub は、サービスの運用と安全のために、アクセスの記録（IP アドレスなど）を扱うことがあります。詳しくは <a
         href={githubPrivacy}>GitHub のプライバシーステートメント</a
-      >をご覧ください。hitoma works がこの記録を受け取ることはありません。
+      >をご覧ください。
+    </p>
+    <p>
+      また、このサイトは Cloudflare を通して配信しています。Cloudflare は、配信と安全のために、アクセスの記録（IP アドレスなど）を扱います。hitoma works は、Cloudflare がまとめた訪問数やページの表示回数などの集計を見ています。Cookie は使わず、個人を特定する情報は受け取りません。詳しくは <a
+        href={cloudflarePrivacy}>Cloudflare のプライバシーポリシー</a
+      >をご覧ください。
     </p>
 
     <h2>お問い合わせでいただく情報</h2>
