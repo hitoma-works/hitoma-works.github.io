@@ -1,39 +1,39 @@
 {
   "nagara-eitango": [
     {
-      "title": "deadline",
-      "src": "/audio/eitango-deadline.m4a",
-      "sec": 22.55,
+      "title": "reservation",
+      "src": "/audio/eitango-reservation.m4a",
+      "sec": 21.06,
       "lines": [
         {
           "label": "単語",
-          "text": "deadline",
+          "text": "reservation",
           "lang": "en",
           "at": 0.0
         },
         {
           "label": "意味",
-          "text": "締め切り、期限",
+          "text": "予約",
           "lang": "ja",
-          "at": 1.49
+          "at": 1.77
         },
         {
           "label": "例文",
-          "text": "The deadline for submitting expense reports has been extended to March fifteenth.",
+          "text": "I would like to make a reservation for a table for four at seven o'clock.",
           "lang": "en",
-          "at": 4.72
+          "at": 3.29
         },
         {
           "label": "訳",
-          "text": "経費報告書の提出期限は三月十五日まで延長されました。",
+          "text": "七時に四人用のテーブルを予約したいのですが。",
           "lang": "ja",
-          "at": 10.23
+          "at": 8.15
         },
         {
           "label": "解説",
-          "text": "「締め切りに間に合う」は meet the deadline、「締め切りを過ぎる」は miss the deadline。",
+          "text": "「予約する」は make a reservation。ホテルやレストラン、航空券などに使う。booking も同じ意味。",
           "lang": "ja",
-          "at": 16.61
+          "at": 12.64
         }
       ]
     },

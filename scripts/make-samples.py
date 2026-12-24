@@ -57,7 +57,7 @@ words = {x["id"]: x for x in json.load(open(W / "words.json", encoding="utf-8"))
 phrases = {x["id"]: x for x in json.load(open(E / "phrases.json", encoding="utf-8"))}
 WS = [("word", "単語", "en", .8), ("meaning_ja", "意味", "ja", .8), ("sentence_en", "例文", "en", 1.0), ("sentence_ja", "訳", "ja", .8), ("note_ja", "解説", "ja", .6)]
 PS = [("en", "英文", "en", .8), ("ja", "訳", "ja", .8), ("reply_en", "返し", "en", .8), ("reply_ja", "返しの訳", "ja", .8), ("note_ja", "解説", "ja", .5)]
-for x in [words["tsl-0018"], words["tsl-0020"], phrases["d17-005"], phrases["b15-002"]]:
+for x in [words["tsl-0007"], words["tsl-0020"], phrases["d17-005"], phrases["b15-002"]]:
     assert x["is_free"], x["id"]
 
 A = CC / "Aorist/app/assets/voice/puku"
@@ -66,7 +66,7 @@ def app_line(i, name, title):
     return one(name, title, puku[i]["text"], A / f"{puku[i]['audio']}.m4a")
 
 data = {
-    "nagara-eitango": [card(W, "eitango-deadline", "deadline", words["tsl-0018"], WS), card(W, "eitango-brochure", "brochure", words["tsl-0020"], WS)],
+    "nagara-eitango": [card(W, "eitango-reservation", "reservation", words["tsl-0007"], WS), card(W, "eitango-brochure", "brochure", words["tsl-0020"], WS)],
     "nagara-eikaiwa": [card(E, "eikaiwa-daily", "日常：待ち合わせ", phrases["d17-005"], PS), card(E, "eikaiwa-business", "ビジネス：帰りぎわ", phrases["b15-002"], PS)],
     "aorist": [
         one("puku-hp1", "はじめまして", "ねえ、見てるだけ？やること、あるんじゃないの？", SITE / "scripts/puku-hp/hp1.wav"),
