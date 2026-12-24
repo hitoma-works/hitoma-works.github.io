@@ -53,7 +53,8 @@ src/pages/apps/[slug]/en/support.astro /apps/<slug>/en/support/（英語版。su
 src/pages/privacy.astro               /privacy/（サイト全体のポリシー。アプリの一覧は自動）
 src/pages/404.astro                   404.html
 src/layouts/Base.astro                共通の <head>・ヘッダー（屋号／アプリ／お問い合わせ）・フッター。lang="en" で英語の表記
-src/components/                       AppCard・AppIcon・StoreButtons・Screenshots
+src/components/                       AppCard・AppIcon・StoreButtons・Screenshots・Samples
+src/data/samples.json, public/audio/   「聞いてみる」の文と音声（scripts/make-samples.py が作る。Windows だけ。src/data/samples.json にある slug のページにだけ出る）
 src/lib/apps.ts, src/lib/site.ts      コレクションの読み出し・URL・日付の書式／屋号・連絡先
 src/styles/global.css                 色・文字・共通の型
 src/styles/fonts.css                  @font-face（npm run fonts で自動生成）
