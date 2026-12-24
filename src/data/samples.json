@@ -177,18 +177,6 @@
       ]
     },
     {
-      "title": "期限切れ・ゆるめ",
-      "src": "/audio/puku-yurume.m4a",
-      "sec": 2.37,
-      "lines": [
-        {
-          "text": "ねえ、ちょっと過ぎちゃってるよ",
-          "lang": "ja",
-          "at": 0
-        }
-      ]
-    },
-    {
       "title": "期限切れ・ふつう",
       "src": "/audio/puku-futsu.m4a",
       "sec": 2.65,
