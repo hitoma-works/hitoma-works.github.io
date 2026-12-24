@@ -71,6 +71,7 @@ data = {
     "aorist": [
         one("puku-hp1", "はじめまして", "ねえ、見てるだけ？やること、あるんじゃないの？", SITE / "scripts/puku-hp/hp1.wav"),
         one("puku-hp2", "このページで", "そのタブ、いつから開きっぱなし？", SITE / "scripts/puku-hp/hp2.wav"),
+        app_line("puku.overdue.yurume.04", "puku-yurume04", "期限切れ・ゆるめ"),
         app_line("puku.overdue.futsu.02", "puku-futsu", "期限切れ・ふつう"),
         app_line("puku.overdue.oni.01", "puku-oni", "期限切れ・鬼"),
         app_line("puku.reply_atode.oni.02", "puku-atode", "「あとで」と言うと"),

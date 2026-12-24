@@ -177,6 +177,18 @@
       ]
     },
     {
+      "title": "期限切れ・ゆるめ",
+      "src": "/audio/puku-yurume04.m4a",
+      "sec": 3.09,
+      "lines": [
+        {
+          "text": "気づいてる？期限、過ぎてるよ",
+          "lang": "ja",
+          "at": 0
+        }
+      ]
+    },
+    {
       "title": "期限切れ・ふつう",
       "src": "/audio/puku-futsu.m4a",
       "sec": 2.65,
