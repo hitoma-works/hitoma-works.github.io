@@ -5,9 +5,11 @@ import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import AppIcon from '../../../components/AppIcon.astro';
 import Phrases from '../../../components/Phrases.astro';
+import Samples from '../../../components/Samples.astro';
 import Screenshots from '../../../components/Screenshots.astro';
 import StoreButtons from '../../../components/StoreButtons.astro';
 import Video from '../../../components/Video.astro';
+import samples from '../../../data/samples.json';
 import { getApps, privacyUrl, supportUrl, type App } from '../../../lib/apps';
 
 export const getStaticPaths = (async () => {
@@ -105,6 +107,17 @@ const [front, back] = screenshots;
       }
     </div>
   </section>
+
+  {
+    app.id in samples && (
+      <section class="block" aria-labelledby="listen">
+        <div class="wrap">
+          <h2 class="tag-h" id="listen">聞いてみる</h2>
+          <Samples slug={app.id} />
+        </div>
+      </section>
+    )
+  }
 
   <section class="block" aria-labelledby="screens">
     <div class="wrap">

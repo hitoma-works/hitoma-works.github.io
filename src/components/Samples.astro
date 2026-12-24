@@ -1,0 +1,204 @@
+---
+/**
+ * 「聞いてみる」：アプリの音声のサンプル。押したときだけ読み込み、1 つ鳴らすと前のは止まる。読んでいる行に色を付ける。
+ * 音声と文は scripts/make-samples.py が作る（public/audio/ と src/data/samples.json）。外部からは何も読み込まない。
+ */
+import samples from '../data/samples.json';
+
+interface Line {
+  label?: string;
+  text: string;
+  lang: string;
+  at: number;
+}
+interface Sample {
+  title: string;
+  src: string;
+  sec: number;
+  lines: Line[];
+}
+interface Props {
+  slug: string;
+}
+const items = (samples as Record<string, Sample[]>)[Astro.props.slug] ?? [];
+const short = items.every((s) => s.lines.length === 1);
+---
+
+<ul class:list={['samples', { short }]}>
+  {
+    items.map((s) => (
+      <li class="sample" data-sample>
+        <button class="play" type="button" aria-pressed="false" aria-label={`${s.title} を再生`}>
+          <span class="disc" aria-hidden="true">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" /></svg>
+            <svg class="i-stop" viewBox="0 0 24 24"><path d="M7 7h10v10H7z" /></svg>
+          </span>
+          <span class="title">{s.title}</span>
+          <span class="sec">{Math.max(1, Math.round(s.sec))} 秒</span>
+        </button>
+        <div class="lines">
+          {s.lines.map((l) => (
+            <p class:list={['line', { bare: !l.label }]} data-at={l.at}>
+              {l.label && <span class="label">{l.label}</span>}
+              <span lang={l.lang}>{l.text}</span>
+            </p>
+          ))}
+        </div>
+        <audio preload="none" src={s.src} />
+      </li>
+    ))
+  }
+</ul>
+<p class="sample-error" role="status" hidden>音声を再生できませんでした。通信を確かめて、もう一度押してください。</p>
+
+<script>
+  const all = [...document.querySelectorAll<HTMLElement>('[data-sample]')].map((el) => ({
+    el,
+    audio: el.querySelector('audio')!,
+    button: el.querySelector<HTMLButtonElement>('.play')!,
+    lines: [...el.querySelectorAll<HTMLElement>('.line')],
+  }));
+  const error = document.querySelector<HTMLElement>('.sample-error');
+
+  for (const s of all) {
+    const mark = () => {
+      const t = s.audio.currentTime + 0.05;
+      const now = s.audio.paused ? -1 : s.lines.findLastIndex((l) => Number(l.dataset.at) <= t);
+      s.lines.forEach((l, i) => l.classList.toggle('now', i === now));
+    };
+    const sync = () => {
+      const on = !s.audio.paused && !s.audio.ended;
+      s.el.classList.toggle('playing', on);
+      s.button.setAttribute('aria-pressed', String(on));
+      mark();
+    };
+    s.button.addEventListener('click', () => {
+      if (!s.audio.paused) {
+        s.audio.pause();
+        return;
+      }
+      for (const o of all) if (o !== s) o.audio.pause();
+      if (error) error.hidden = true;
+      s.audio.currentTime = 0;
+      s.audio.play().catch((e: DOMException) => {
+        // 再生が始まる前に止めたときの AbortError は失敗ではない
+        if (e.name !== 'AbortError' && error) error.hidden = false;
+      });
+    });
+    s.audio.addEventListener('play', sync);
+    s.audio.addEventListener('pause', sync);
+    s.audio.addEventListener('ended', sync);
+    s.audio.addEventListener('timeupdate', mark);
+  }
+</script>
+
+<style>
+  .samples {
+    display: grid;
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sample {
+    padding: 18px 20px;
+    border: var(--bw) solid var(--ink);
+    border-radius: 22px;
+    background: var(--white);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .play {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 52px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .disc {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: var(--bw) solid var(--ink);
+    border-radius: 50%;
+    background: var(--coral);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .disc svg {
+    width: 26px;
+    height: 26px;
+    fill: var(--on-coral);
+  }
+  .playing .disc {
+    background: var(--yellow);
+  }
+  .i-stop,
+  .playing .i-play {
+    display: none;
+  }
+  .playing .i-stop {
+    display: block;
+  }
+  .title {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 1.15rem;
+    line-height: 1.4;
+  }
+  .sec {
+    flex: none;
+    color: var(--ink-sub);
+    font-size: 0.8125rem;
+  }
+  .lines {
+    margin-top: 12px;
+  }
+  .line {
+    display: grid;
+    grid-template-columns: 4.6em minmax(0, 1fr);
+    gap: 8px;
+    margin: 0;
+    padding: 6px 10px;
+    border-radius: 10px;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+  .line.bare {
+    grid-template-columns: minmax(0, 1fr);
+    font-weight: 700;
+  }
+  .line.now {
+    background: var(--yellow-soft);
+  }
+  .label {
+    color: var(--ink-sub);
+    font-weight: 700;
+    font-size: 0.75rem;
+    line-height: 2.1;
+  }
+  .sample-error {
+    margin: 20px 0 0;
+    font-weight: 700;
+  }
+  @media (min-width: 768px) {
+    .samples {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .samples.short {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

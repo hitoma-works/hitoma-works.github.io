@@ -1,0 +1,228 @@
+{
+  "nagara-eitango": [
+    {
+      "title": "deadline",
+      "src": "/audio/eitango-deadline.m4a",
+      "sec": 22.55,
+      "lines": [
+        {
+          "label": "単語",
+          "text": "deadline",
+          "lang": "en",
+          "at": 0.0
+        },
+        {
+          "label": "意味",
+          "text": "締め切り、期限",
+          "lang": "ja",
+          "at": 1.49
+        },
+        {
+          "label": "例文",
+          "text": "The deadline for submitting expense reports has been extended to March fifteenth.",
+          "lang": "en",
+          "at": 4.72
+        },
+        {
+          "label": "訳",
+          "text": "経費報告書の提出期限は三月十五日まで延長されました。",
+          "lang": "ja",
+          "at": 10.23
+        },
+        {
+          "label": "解説",
+          "text": "「締め切りに間に合う」は meet the deadline、「締め切りを過ぎる」は miss the deadline。",
+          "lang": "ja",
+          "at": 16.61
+        }
+      ]
+    },
+    {
+      "title": "brochure",
+      "src": "/audio/eitango-brochure.m4a",
+      "sec": 25.35,
+      "lines": [
+        {
+          "label": "単語",
+          "text": "brochure",
+          "lang": "en",
+          "at": 0.0
+        },
+        {
+          "label": "意味",
+          "text": "パンフレット、案内冊子",
+          "lang": "ja",
+          "at": 1.5
+        },
+        {
+          "label": "例文",
+          "text": "You can find the full schedule of tours in the brochure at the front desk.",
+          "lang": "en",
+          "at": 5.25
+        },
+        {
+          "label": "訳",
+          "text": "ツアーの全日程はフロントにある案内冊子でご覧いただけます。",
+          "lang": "ja",
+          "at": 9.62
+        },
+        {
+          "label": "解説",
+          "text": "日本語の「パンフレット」に近い。英語の pamphlet は宣伝より情報提供の冊子を指すことが多い。",
+          "lang": "ja",
+          "at": 16.05
+        }
+      ]
+    }
+  ],
+  "nagara-eikaiwa": [
+    {
+      "title": "日常：待ち合わせ",
+      "src": "/audio/eikaiwa-daily.m4a",
+      "sec": 16.16,
+      "lines": [
+        {
+          "label": "英文",
+          "text": "I'm on my way now.",
+          "lang": "en",
+          "at": 0.0
+        },
+        {
+          "label": "訳",
+          "text": "今向かってるところ。",
+          "lang": "ja",
+          "at": 1.81
+        },
+        {
+          "label": "返し",
+          "text": "Great, see you soon.",
+          "lang": "en",
+          "at": 4.29
+        },
+        {
+          "label": "返しの訳",
+          "text": "了解、またあとでね。",
+          "lang": "ja",
+          "at": 6.12
+        },
+        {
+          "label": "解説",
+          "text": "もう出発して向かっているという連絡。まだ家を出ていないなら I'm leaving now と言う。",
+          "lang": "ja",
+          "at": 9.16
+        }
+      ]
+    },
+    {
+      "title": "ビジネス：帰りぎわ",
+      "src": "/audio/eikaiwa-business.m4a",
+      "sec": 17.09,
+      "lines": [
+        {
+          "label": "英文",
+          "text": "Have a good night!",
+          "lang": "en",
+          "at": 0.0
+        },
+        {
+          "label": "訳",
+          "text": "お疲れさまでした。",
+          "lang": "ja",
+          "at": 1.72
+        },
+        {
+          "label": "返し",
+          "text": "You too! See you tomorrow.",
+          "lang": "en",
+          "at": 4.1
+        },
+        {
+          "label": "返しの訳",
+          "text": "お疲れさまでした。また明日。",
+          "lang": "ja",
+          "at": 6.38
+        },
+        {
+          "label": "解説",
+          "text": "帰る人への「お疲れさまでした」は、英語ではよい夜をという別れのあいさつになる。",
+          "lang": "ja",
+          "at": 9.74
+        }
+      ]
+    }
+  ],
+  "aorist": [
+    {
+      "title": "はじめまして",
+      "src": "/audio/puku-hp1.m4a",
+      "sec": 4.31,
+      "lines": [
+        {
+          "text": "ねえ、見てるだけ？やること、あるんじゃないの？",
+          "lang": "ja",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "title": "このページで",
+      "src": "/audio/puku-hp2.m4a",
+      "sec": 2.72,
+      "lines": [
+        {
+          "text": "そのタブ、いつから開きっぱなし？",
+          "lang": "ja",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "title": "期限切れ・ゆるめ",
+      "src": "/audio/puku-yurume.m4a",
+      "sec": 2.37,
+      "lines": [
+        {
+          "text": "ねえ、ちょっと過ぎちゃってるよ",
+          "lang": "ja",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "title": "期限切れ・ふつう",
+      "src": "/audio/puku-futsu.m4a",
+      "sec": 2.65,
+      "lines": [
+        {
+          "text": "期限過ぎてるけど、それ作戦？",
+          "lang": "ja",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "title": "期限切れ・鬼",
+      "src": "/audio/puku-oni.m4a",
+      "sec": 4.84,
+      "lines": [
+        {
+          "text": "まだなの？キミの「あとで」って、いつ来んの？",
+          "lang": "ja",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "title": "「あとで」と言うと",
+      "src": "/audio/puku-atode.m4a",
+      "sec": 2.75,
+      "lines": [
+        {
+          "text": "あとでやる人は、あとでもやらないんだって",
+          "lang": "ja",
+          "at": 0
+        }
+      ]
+    }
+  ]
+}
